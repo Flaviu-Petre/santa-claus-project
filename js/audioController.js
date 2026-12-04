@@ -353,7 +353,7 @@ const PLAYLIST_CONFIG = {
     fallbackNotes: [392.0, 523.25, 523.25, 523.25, 587.33, 659.25, 659.25, 659.25]
   },
   track2: {
-    title: 'Melodia 2 – Moș Crăciun cu Renii',
+    title: 'Melodia 2 – All I Want For Christmas Is You (Moș Crăciun cu Renii)',
     src: 'assets/audio/track2.mp3',
     member: 'Membru 2',
     // Note de test (Jingle Bells – motiv scurt)

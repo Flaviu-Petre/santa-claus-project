@@ -47,7 +47,6 @@ document.addEventListener('DOMContentLoaded', () => {
     animationStage.innerHTML = '';
 
     const img = document.createElement('img');
-    img.src = 'assets/images/reindeer.gif';
     img.alt = 'Animație GIMP: Moș Crăciun în sanie trasă de reni';
     img.className = 'img-fluid scene-animation shadow';
 
@@ -58,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
       sceneCaption.classList.remove('d-none');
     };
 
-    // Fallback automat până când utilizatorul adaugă reindeer.gif din GIMP
+    // Fallback automat în caz că reindeer.gif lipsește
     img.onerror = () => {
       animationStage.innerHTML = `
         <div class="svg-preview-stage" role="img" aria-label="Previzualizare SVG: Sania lui Moș Crăciun și renul">
@@ -76,6 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
       sceneCaption.classList.remove('d-none');
     };
 
+    img.src = 'assets/images/reindeer.gif';
     animationStage.appendChild(img);
 
     // Pornire automată Melodia 2 (oprește automat melodia anterioară)
