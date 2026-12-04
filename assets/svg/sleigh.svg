@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240">
+  <defs>
+    <linearGradient id="sleighRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e63946"/>
+      <stop offset="55%" stop-color="#c1121f"/>
+      <stop offset="100%" stop-color="#8b0a14"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff099"/>
+      <stop offset="50%" stop-color="#f4c430"/>
+      <stop offset="100%" stop-color="#c48f00"/>
+    </linearGradient>
+    <linearGradient id="sackBrown" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c68b59"/>
+      <stop offset="100%" stop-color="#7f4f24"/>
+    </linearGradient>
+    <linearGradient id="santaCoat" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ef233c"/>
+      <stop offset="100%" stop-color="#a4161a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Gift Sack in the back of the sleigh -->
+  <g id="gift-sack">
+    <path d="M72,140 C58,108 66,76 92,68 C115,61 138,70 152,92 C164,110 162,138 148,148 Z"
+          fill="url(#sackBrown)" stroke="#582f0e" stroke-width="2.5"/>
+    <!-- Sack tie -->
+    <path d="M84,72 C92,58 106,56 114,67" fill="url(#sackBrown)" stroke="#582f0e" stroke-width="2.5"/>
+    <ellipse cx="99" cy="70" rx="14" ry="4" fill="#f4c430" stroke="#9b6e00" stroke-width="1.5"/>
+    <!-- Gift box 1 (green) -->
+    <g transform="translate(116,58) rotate(-14)">
+      <rect x="0" y="0" width="28" height="26" rx="3" fill="#2a9d8f" stroke="#1b6b61" stroke-width="2"/>
+      <rect x="11" y="0" width="6" height="26" fill="#f4c430"/>
+      <rect x="0" y="10" width="28" height="6" fill="#f4c430"/>
+    </g>
+    <!-- Gift box 2 (blue) -->
+    <g transform="translate(142,72) rotate(12)">
+      <rect x="0" y="0" width="24" height="24" rx="3" fill="#457b9d" stroke="#1d3557" stroke-width="2"/>
+      <rect x="9" y="0" width="5" height="24" fill="#e63946"/>
+      <rect x="0" y="9" width="24" height="5" fill="#e63946"/>
+    </g>
+    <!-- Candy cane peeking out -->
+    <path d="M82,78 L70,52 C66,44 76,38 82,45" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M82,78 L70,52 C66,44 76,38 82,45" fill="none" stroke="#e63946" stroke-width="6" stroke-dasharray="6,6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Santa Claus seated in the sleigh -->
+  <g id="santa-claus">
+    <!-- Body / Coat -->
+    <path d="M180,145 C178,108 195,94 218,94 C240,94 252,110 250,145 Z"
+          fill="url(#santaCoat)" stroke="#780000" stroke-width="2"/>
+    <!-- White coat trim & belt -->
+    <rect x="210" y="95" width="10" height="48" rx="4" fill="#ffffff"/>
+    <rect x="184" y="124" width="62" height="10" rx="2" fill="#1d1d1d"/>
+    <rect x="208" y="122" width="14" height="14" rx="2" fill="none" stroke="url(#goldTrim)" stroke-width="3"/>
+
+    <!-- Waving / Rein-holding arm -->
+    <path d="M238,108 C258,104 274,98 286,88" fill="none" stroke="url(#santaCoat)" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="288" cy="86" r="8" fill="#ffffff"/>
+    <circle cx="294" cy="82" r="7" fill="#c1121f"/>
+
+    <!-- Head -->
+    <circle cx="218" cy="74" r="20" fill="#ffd6ba" stroke="#d4a373" stroke-width="1.5"/>
+    <!-- Rosy cheeks -->
+    <circle cx="227" cy="78" r="4" fill="#ff758f" opacity="0.6"/>
+    <!-- Eye -->
+    <circle cx="225" cy="70" r="2.4" fill="#1d1d1d"/>
+    <circle cx="226" cy="69" r="0.8" fill="#ffffff"/>
+    <!-- Nose -->
+    <circle cx="235" cy="74" r="3.5" fill="#f28482"/>
+    <!-- Beard -->
+    <path d="M202,78 C200,98 214,112 228,108 C240,104 244,90 238,79 C232,84 214,84 202,78 Z"
+          fill="#ffffff" stroke="#e5e5e5" stroke-width="1.5"/>
+    <!-- Mustache -->
+    <path d="M222,80 C228,76 238,78 242,84 C234,86 226,84 222,80 Z" fill="#ffffff"/>
+
+    <!-- Santa Hat -->
+    <path d="M197,65 C200,42 222,36 238,56 L197,65 Z" fill="url(#santaCoat)" stroke="#780000" stroke-width="1.5"/>
+    <path d="M199,52 C185,48 175,54 172,64" fill="none" stroke="url(#santaCoat)" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="170" cy="66" r="7" fill="#ffffff"/>
+    <rect x="195" y="59" width="46" height="10" rx="5" fill="#ffffff"/>
+  </g>
+
+  <!-- Golden Runners (Skis) -->
+  <g id="sleigh-runners">
+    <!-- Struts connecting body to runner -->
+    <line x1="108" y1="175" x2="108" y2="206" stroke="url(#goldTrim)" stroke-width="7" stroke-linecap="round"/>
+    <line x1="184" y1="178" x2="184" y2="206" stroke="url(#goldTrim)" stroke-width="7" stroke-linecap="round"/>
+    <line x1="258" y1="174" x2="258" y2="206" stroke="url(#goldTrim)" stroke-width="7" stroke-linecap="round"/>
+    <!-- Main curved runner -->
+    <path d="M62,208 L286,208 C318,208 338,188 334,166 C332,154 320,148 310,154 C302,158 304,170 314,172"
+          fill="none" stroke="url(#goldTrim)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Runner highlight -->
+    <path d="M68,205 L284,205 C312,205 329,188 327,170"
+          fill="none" stroke="#fff8cc" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- Main Sleigh Body -->
+  <g id="sleigh-body">
+    <path d="M60,118
+             C68,162 86,184 128,184
+             L256,184
+             C294,184 316,158 316,124
+             C316,110 306,104 296,108
+             C284,114 282,138 262,140
+             L194,140
+             C166,140 154,112 130,104
+             C102,94 74,98 60,118 Z"
+          fill="url(#sleighRed)" stroke="#780000" stroke-width="3"/>
+
+    <!-- Gold Top Rail Trim -->
+    <path d="M60,118 C74,98 102,94 130,104 C154,112 166,140 194,140 L262,140 C282,138 284,114 296,108 C306,104 316,110 316,124"
+          fill="none" stroke="url(#goldTrim)" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Decorative Gold Scrollwork on Sleigh Side -->
+    <path d="M104,158 C126,146 154,166 184,164 C214,162 246,150 278,156"
+          fill="none" stroke="url(#goldTrim)" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="192" cy="162" r="5" fill="url(#goldTrim)"/>
+    <circle cx="132" cy="154" r="4" fill="url(#goldTrim)"/>
+    <circle cx="250" cy="154" r="4" fill="url(#goldTrim)"/>
+
+    <!-- Festive Holly Accent -->
+    <g transform="translate(268,144)">
+      <ellipse cx="-8" cy="2" rx="9" ry="4" transform="rotate(-25 -8 2)" fill="#2b9348"/>
+      <ellipse cx="8" cy="2" rx="9" ry="4" transform="rotate(25 8 2)" fill="#2b9348"/>
+      <circle cx="0" cy="0" r="3.5" fill="#ff2a2a"/>
+      <circle cx="-4" cy="4" r="3" fill="#ff2a2a"/>
+      <circle cx="4" cy="4" r="3" fill="#ff2a2a"/>
+    </g>
+  </g>
+</svg>

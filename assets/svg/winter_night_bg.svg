@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#061026"/>
+      <stop offset="55%" stop-color="#10254a"/>
+      <stop offset="100%" stop-color="#1e3c72"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#ffe699" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffe699" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="snowHill1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+    <linearGradient id="snowHill2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Night Sky -->
+  <rect width="800" height="450" fill="url(#skyGrad)"/>
+
+  <!-- Moon -->
+  <circle cx="660" cy="92" r="88" fill="url(#moonGlow)"/>
+  <circle cx="660" cy="92" r="40" fill="#fff9db"/>
+  <circle cx="648" cy="84" r="6" fill="#f3e5ab" opacity="0.5"/>
+  <circle cx="674" cy="104" r="9" fill="#f3e5ab" opacity="0.4"/>
+
+  <!-- Stars -->
+  <g fill="#ffffff">
+    <circle cx="70" cy="55" r="2.2" opacity="0.9"/>
+    <circle cx="140" cy="95" r="1.6" opacity="0.7"/>
+    <circle cx="210" cy="48" r="2.5" opacity="0.95"/>
+    <circle cx="290" cy="82" r="1.8" opacity="0.8"/>
+    <circle cx="370" cy="40" r="2.2" opacity="0.85"/>
+    <circle cx="450" cy="70" r="1.5" opacity="0.75"/>
+    <circle cx="520" cy="44" r="2.6" opacity="0.9"/>
+    <circle cx="580" cy="115" r="1.8" opacity="0.7"/>
+    <circle cx="740" cy="60" r="2" opacity="0.85"/>
+    <circle cx="110" cy="155" r="1.5" opacity="0.65"/>
+    <circle cx="330" cy="145" r="1.7" opacity="0.7"/>
+    <circle cx="490" cy="135" r="2" opacity="0.8"/>
+    <circle cx="760" cy="148" r="1.6" opacity="0.75"/>
+  </g>
+
+  <!-- Distant Snowy Hills -->
+  <path d="M0,365 Q180,310 380,355 T800,340 L800,450 L0,450 Z" fill="url(#snowHill1)"/>
+
+  <!-- Pine Tree Silhouettes -->
+  <g fill="#16324f">
+    <polygon points="80,360 95,310 110,360"/>
+    <polygon points="105,365 125,295 145,365"/>
+    <polygon points="620,352 638,295 656,352"/>
+    <polygon points="650,358 672,282 694,358"/>
+    <polygon points="695,362 712,312 729,362"/>
+  </g>
+
+  <!-- Foreground Snow Ground -->
+  <path d="M0,395 Q220,355 460,392 T800,382 L800,450 L0,450 Z" fill="url(#snowHill2)"/>
+</svg>

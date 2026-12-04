@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" width="260" height="220">
+  <defs>
+    <linearGradient id="furMain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b57c4c"/>
+      <stop offset="60%" stop-color="#8d5524"/>
+      <stop offset="100%" stop-color="#6b3e18"/>
+    </linearGradient>
+    <linearGradient id="furLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e6ccb2"/>
+      <stop offset="100%" stop-color="#ddb892"/>
+    </linearGradient>
+    <radialGradient id="noseGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff4d6d" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#e63946" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#e63946" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bellGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff3b0"/>
+      <stop offset="55%" stop-color="#f4c430"/>
+      <stop offset="100%" stop-color="#b8860b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Back Legs (leaping pose) -->
+  <g id="back-legs">
+    <!-- Far hind leg -->
+    <path d="M74,132 L46,164 L28,170" fill="none" stroke="#6b3e18" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M28,170 L20,172" fill="none" stroke="#2b1b12" stroke-width="11" stroke-linecap="round"/>
+    <!-- Far front leg -->
+    <path d="M168,128 L196,144 L214,132" fill="none" stroke="#6b3e18" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M214,132 L222,126" fill="none" stroke="#2b1b12" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <!-- Tail -->
+  <path d="M62,108 C48,96 42,104 48,116 C52,122 60,122 66,118 Z" fill="url(#furLight)" stroke="#6b3e18" stroke-width="2"/>
+
+  <!-- Reindeer Body -->
+  <g id="body">
+    <path d="M64,114
+             C68,94 98,88 134,94
+             C158,98 176,94 186,80
+             L198,96
+             C192,122 174,138 144,140
+             C108,142 74,142 64,114 Z"
+          fill="url(#furMain)" stroke="#582f0e" stroke-width="2.5"/>
+    <!-- Soft lighter belly -->
+    <path d="M90,132 C112,138 146,138 166,128 C154,122 114,122 90,132 Z" fill="url(#furLight)" opacity="0.85"/>
+  </g>
+
+  <!-- Front / Near Legs (leaping pose) -->
+  <g id="near-legs">
+    <!-- Near hind leg -->
+    <path d="M84,130 L64,168 L44,186" fill="none" stroke="url(#furMain)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M44,186 L36,192" fill="none" stroke="#2b1b12" stroke-width="12" stroke-linecap="round"/>
+    <!-- Near front leg -->
+    <path d="M162,126 L186,154 L212,154" fill="none" stroke="url(#furMain)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M212,154 L222,154" fill="none" stroke="#2b1b12" stroke-width="11" stroke-linecap="round"/>
+  </g>
+
+  <!-- Neck & Head -->
+  <g id="head">
+    <!-- Neck -->
+    <path d="M166,102 C176,82 184,66 196,58 L212,68 C202,84 196,106 184,118 Z"
+          fill="url(#furMain)" stroke="#582f0e" stroke-width="2"/>
+    <!-- Fluffy chest tuft -->
+    <path d="M180,118 C192,114 198,104 198,94 C205,102 204,116 192,124 Z" fill="url(#furLight)"/>
+
+    <!-- Antlers -->
+    <g stroke="#582f0e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <!-- Back antler -->
+      <path d="M194,54 C186,36 180,24 170,16"/>
+      <path d="M184,34 L194,20"/>
+      <path d="M178,24 L164,26"/>
+      <!-- Front antler -->
+      <path d="M202,52 C202,34 206,20 218,12"/>
+      <path d="M204,34 L192,24"/>
+      <path d="M208,24 L222,26"/>
+    </g>
+
+    <!-- Ear -->
+    <ellipse cx="188" cy="60" rx="10" ry="5" transform="rotate(-28 188 60)" fill="url(#furMain)" stroke="#582f0e" stroke-width="1.8"/>
+    <ellipse cx="188" cy="60" rx="5.5" ry="2.5" transform="rotate(-28 188 60)" fill="url(#furLight)"/>
+
+    <!-- Head / Snout -->
+    <path d="M190,62 C194,48 214,46 226,56 C236,64 244,68 242,78 C240,86 226,88 214,84 C202,80 188,74 190,62 Z"
+          fill="url(#furMain)" stroke="#582f0e" stroke-width="2"/>
+    <!-- Lighter muzzle -->
+    <ellipse cx="229" cy="76" rx="11" ry="7" fill="url(#furLight)" opacity="0.85"/>
+
+    <!-- Eye -->
+    <circle cx="212" cy="64" r="3.2" fill="#1d1d1d"/>
+    <circle cx="213.2" cy="62.8" r="1.1" fill="#ffffff"/>
+    <!-- Smile -->
+    <path d="M222,80 C227,83 233,82 236,79" fill="none" stroke="#582f0e" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- Rudolph's Glowing Red Nose -->
+    <circle cx="242" cy="72" r="15" fill="url(#noseGlow)"/>
+    <circle cx="242" cy="72" r="6" fill="#e63946" stroke="#a4161a" stroke-width="1.5"/>
+    <circle cx="240" cy="70" r="1.8" fill="#ffb3c1"/>
+  </g>
+
+  <!-- Festive Harness & Jingle Bells -->
+  <g id="harness">
+    <!-- Red Collar -->
+    <path d="M170,96 C182,102 194,100 202,90" fill="none" stroke="#c1121f" stroke-width="9" stroke-linecap="round"/>
+    <!-- Body Strap -->
+    <path d="M126,93 C130,112 130,128 126,139" fill="none" stroke="#c1121f" stroke-width="7" stroke-linecap="round"/>
+    <!-- Reins connector strap -->
+    <path d="M174,98 L128,112 L74,108" fill="none" stroke="#f4c430" stroke-width="3" stroke-dasharray="6,4" stroke-linecap="round"/>
+    <!-- Golden Bells -->
+    <circle cx="176" cy="102" r="5" fill="url(#bellGold)" stroke="#9b6e00" stroke-width="1.2"/>
+    <circle cx="188" cy="104" r="5" fill="url(#bellGold)" stroke="#9b6e00" stroke-width="1.2"/>
+    <circle cx="199" cy="98" r="5" fill="url(#bellGold)" stroke="#9b6e00" stroke-width="1.2"/>
+  </g>
+</svg>
