@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santa Claus / Saint Nicholas – Proiect Web</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <!-- Bootstrap Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+  <!-- Stiluri personalizate -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="winter-bg text-light d-flex flex-column min-vh-100">
+
+  <!-- Header / Navbar -->
+  <header class="py-4 border-bottom border-light border-opacity-10">
+    <div class="container text-center">
+      <span class="badge rounded-pill text-bg-danger px-3 py-2 mb-2">
+        <i class="bi bi-snow2 me-1"></i> Ediție de Crăciun
+      </span>
+      <h1 class="display-5 fw-bold mb-2">Santa Claus / Saint Nicholas</h1>
+      <p class="lead text-light text-opacity-75 mb-0">
+        Animații GIMP, muzică de fundal și hartă interactivă de imagini
+      </p>
+    </div>
+  </header>
+
+  <!-- Conținut Principal -->
+  <main class="container my-5 flex-grow-1">
+
+    <!-- Secțiunea de Butoane (3 butoane Bootstrap 5) -->
+    <section aria-label="Controale scene de Crăciun" class="mb-4">
+      <div class="row g-3 justify-content-center">
+
+        <!-- TODO Membru 1: Implementare Butonul 1 (santa_tree.gif + track1.mp3) -->
+        <div class="col-12 col-md-4">
+          <button
+            id="btn-scene-1"
+            type="button"
+            class="btn btn-outline-light btn-lg w-100 scene-btn"
+          >
+            <i class="bi bi-tree-fill me-2"></i>
+            1. Moș Crăciun și Bradul
+          </button>
+        </div>
+
+        <!-- TODO Membru 2: Stilizare & funcționalitate Butonul 2 (reindeer.gif + track2.mp3) -->
+        <div class="col-12 col-md-4">
+          <button
+            id="btn-scene-2"
+            type="button"
+            class="btn btn-outline-light btn-lg w-100 scene-btn"
+          >
+            <i class="bi bi-stars me-2"></i>
+            2. Moș Crăciun cu Renii
+          </button>
+        </div>
+
+        <!-- TODO Membru 3: Implementare Butonul 3 (snow.gif + track3.mp3 + Image Map) -->
+        <div class="col-12 col-md-4">
+          <button
+            id="btn-scene-3"
+            type="button"
+            class="btn btn-outline-light btn-lg w-100 scene-btn"
+          >
+            <i class="bi bi-snow me-2"></i>
+            3. Ninsoare și Ornamente
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Scena de Afișare Dinamică a Animațiilor -->
+    <section aria-label="Afișare animație" class="mb-4">
+      <div class="card glass-card border-light border-opacity-25 shadow-lg">
+        <div class="card-body p-4 text-center">
+          <h2 id="scene-title" class="h4 fw-semibold mb-3">
+            Alege o scenă folosind butoanele de mai sus
+          </h2>
+
+          <div id="animation-stage" class="animation-stage mx-auto d-flex align-items-center justify-content-center">
+            <p class="text-light text-opacity-75 mb-0">
+              <i class="bi bi-film fs-1 d-block mb-2"></i>
+              Aici va fi încărcată dinamic animația selectată (<code>.gif</code>).
+            </p>
+          </div>
+
+          <!-- TODO Membru 3: Definire <map> și <area> pentru stea, globuri și sacul lui Moș Crăciun -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Bara de Control Audio (TODO Membru 2) -->
+    <section id="audio-panel" aria-label="Control audio" class="mb-3">
+      <div class="card glass-card border-light border-opacity-25">
+        <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <div>
+            <i class="bi bi-music-note-beamed me-2"></i>
+            <span id="audio-status" class="small text-light text-opacity-75">
+              Nicio melodie nu rulează momentan.
+            </span>
+          </div>
+          <!-- TODO Membru 2: Adaugă controale Play/Pause, Stop și Volum -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-3 text-center border-top border-light border-opacity-10 text-light text-opacity-50 small">
+    <div class="container">
+      Proiect Santa Claus / Saint Nicholas &bull; Realizat cu Bootstrap 5, SVG, GIMP &amp; JavaScript
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Scripturi proiect -->
+  <script src="js/audioController.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
