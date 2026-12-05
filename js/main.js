@@ -4,7 +4,7 @@
  * ============================================================================
  * - Membru 1: Butonul 1 (santa_tree.gif + track1.mp3)
  * - Membru 2: Butonul 2 (încărcare dinamică reindeer.gif + track2.mp3) [IMPLEMENTAT]
- * - Membru 3: Butonul 3 (snow.gif + track3.mp3 + Image Map)
+ * - Membru 3: Butonul 3 (snow.gif + track3.mp3 + Image Map) [IMPLEMENTAT]
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -52,6 +52,9 @@ document.addEventListener('DOMContentLoaded', () => {
     img.className = 'img-fluid scene-animation shadow';
 
     img.onload = () => {
+      // Ignorăm răspunsul întârziat dacă utilizatorul a trecut deja la altă scenă
+      if (!img.isConnected) return;
+
       sceneCaption.innerHTML =
         '<i class="bi bi-check-circle-fill text-success me-1"></i>' +
         'Animația <code>assets/images/reindeer.gif</code> (GIMP) a fost încărcată dinamic.';
@@ -60,6 +63,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Fallback automat până când utilizatorul adaugă reindeer.gif din GIMP
     img.onerror = () => {
+      if (!img.isConnected) return;
+
       animationStage.innerHTML = `
         <div class="svg-preview-stage" role="img" aria-label="Previzualizare SVG: Sania lui Moș Crăciun și renul">
           <div class="svg-flying-group">
@@ -92,8 +97,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================================================
-  // Puncte de integrare pregătite pentru Membru 1 și Membru 3
-  // (conectate deja la AudioController pentru a putea testa oprirea automată)
+  // Punct de integrare pregătit pentru Membru 1
+  // (conectat deja la AudioController pentru a putea testa oprirea automată)
   // ==========================================================================
   if (btnScene1) {
     btnScene1.addEventListener('click', () => {
@@ -119,27 +124,122 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  if (btnScene3) {
-    btnScene3.addEventListener('click', () => {
-      setActiveButton(btnScene3);
-      sceneTitle.textContent = 'Ninsoare, Ornamente și Hartă de Imagini';
-      sceneBadge.textContent = 'Membru 3 • Placeholder';
-      sceneBadge.className = 'badge rounded-pill text-bg-info text-dark';
-      animationStage.classList.add('has-scene');
+  // ==========================================================================
+  // Membru 3: Ninsoare, ornamente și hartă de imagini (Image Map)
+  // ==========================================================================
+  const SNOW_GIF = 'assets/images/snow.gif';
+  const SNOW_STILL = 'assets/svg/snow_scene.svg';
+  const SNOW_WIDTH = 700; // lățimea pentru care sunt definite coordonatele <area>
+  const SNOW_HEIGHT = 394;
 
-      // TODO Membru 3: Încarcă assets/images/snow.gif și conectează <map> + <area>
-      animationStage.innerHTML = `
-        <div class="py-4 text-light text-opacity-75">
-          <i class="bi bi-snow fs-1 text-info d-block mb-2"></i>
-          <p class="mb-1 fw-semibold">Zona Membrului 3 (<code>snow.gif</code> + Image Map)</p>
-          <p class="small mb-0">Aici va fi afișată animația cu ninsoare și zonele clicabile (stea, globuri, sac).</p>
-        </div>
-      `;
-      sceneCaption.classList.add('d-none');
+  const mapAreas = Array.from(document.querySelectorAll('#christmas-map area'));
+  const mapModal = document.getElementById('map-modal');
+  const mapModalIcon = document.getElementById('map-modal-icon');
+  const mapModalTitle = document.getElementById('map-modal-title');
+  const mapModalText = document.getElementById('map-modal-text');
 
-      if (window.AudioController) {
-        window.AudioController.playTrack('track3');
-      }
+  const MAP_INFO = {
+    star: {
+      icon: 'bi-star-fill',
+      text: 'Steaua din vârful bradului amintește de Steaua din Betleem, care i-a călăuzit pe magi.'
+    },
+    ornament: {
+      icon: 'bi-circle-fill',
+      text: 'Globurile împodobesc bradul de Crăciun. La început, în pomi se atârnau mere și nuci, înlocuite mai târziu de globuri din sticlă.'
+    },
+    sack: {
+      icon: 'bi-gift-fill',
+      text: 'În sacul său, Moș Crăciun poartă cadourile pentru copiii din întreaga lume.'
+    }
+  };
+
+  // Păstrăm coordonatele originale, ca recalcularea să nu acumuleze erori de rotunjire
+  mapAreas.forEach((area) => {
+    area.dataset.baseCoords = area.getAttribute('coords');
+
+    area.addEventListener('click', (event) => {
+      event.preventDefault();
+      const info = MAP_INFO[area.dataset.object];
+      if (!info) return;
+
+      mapModalIcon.className = `bi ${info.icon} text-warning`;
+      mapModalTitle.textContent = area.title;
+      mapModalText.textContent = info.text;
+      bootstrap.Modal.getOrCreateInstance(mapModal).show();
     });
+  });
+
+  /**
+   * Adaptează coordonatele <area> la dimensiunea afișată a imaginii.
+   * Browserul nu face acest lucru automat pentru imaginile responsive.
+   */
+  function scaleImageMap(img) {
+    const scale = img.clientWidth / SNOW_WIDTH;
+    if (!scale) return;
+
+    mapAreas.forEach((area) => {
+      area.coords = area.dataset.baseCoords
+        .split(',')
+        .map((value) => Math.round(Number(value) * scale))
+        .join(',');
+    });
+  }
+
+  const mapResizeObserver = new ResizeObserver((entries) => {
+    entries.forEach((entry) => scaleImageMap(entry.target));
+  });
+
+  /**
+   * Încarcă dinamic assets/images/snow.gif cu usemap="#christmas-map".
+   * Dacă fișierul .gif nu există încă, afișează scena statică snow_scene.svg,
+   * care are aceeași geometrie, deci harta de imagini funcționează la fel.
+   */
+  function loadSnowScene() {
+    setActiveButton(btnScene3);
+
+    sceneTitle.textContent = 'Ninsoare, Ornamente și Hartă de Imagini';
+    sceneBadge.textContent = 'Membru 3 • Image Map & Audio 3';
+    sceneBadge.className = 'badge rounded-pill text-bg-info';
+    animationStage.classList.add('has-scene');
+    animationStage.innerHTML = '';
+    sceneCaption.classList.add('d-none');
+
+    const img = document.createElement('img');
+    img.alt = 'Brad împodobit cu stea și globuri, lângă sacul lui Moș Crăciun, sub ninsoare';
+    img.width = SNOW_WIDTH;
+    img.height = SNOW_HEIGHT;
+    img.className = 'img-fluid snow-map-image shadow';
+    img.setAttribute('usemap', '#christmas-map');
+
+    img.onload = () => {
+      if (!img.isConnected) return;
+
+      const isGif = img.getAttribute('src') === SNOW_GIF;
+      sceneCaption.innerHTML =
+        '<i class="bi bi-hand-index-thumb-fill text-info me-1"></i>' +
+        'Apasă pe <strong>stea</strong>, pe <strong>globuri</strong> sau pe <strong>sacul lui Moș Crăciun</strong>.' +
+        (isGif ? '' : ' (Previzualizare statică SVG: lipsește <code>assets/images/snow.gif</code>.)');
+      sceneCaption.classList.remove('d-none');
+    };
+
+    img.onerror = () => {
+      if (!img.isConnected || img.getAttribute('src') !== SNOW_GIF) return;
+      img.src = SNOW_STILL;
+    };
+
+    img.src = SNOW_GIF;
+    animationStage.appendChild(img);
+
+    mapResizeObserver.disconnect();
+    mapResizeObserver.observe(img);
+
+    // Pornire automată Melodia 3 (oprește automat melodia anterioară)
+    if (window.AudioController) {
+      window.AudioController.playTrack('track3');
+    }
+  }
+
+  if (btnScene3) {
+    btnScene3.addEventListener('click', loadSnowScene);
   }
 });

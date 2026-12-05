@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" width="360" height="120">
+  <!-- Trei variante de fulgi de nea (Membru 3) -->
+  <defs>
+    <!-- Braț pentru fulgul cu ramuri; se repetă din 60 în 60 de grade -->
+    <path id="branchArm" d="M0,0 V-48 M0,-18 L-12,-29 M0,-18 L12,-29 M0,-33 L-9,-42 M0,-33 L9,-42"/>
+    <!-- Braț pentru fulgul cu vârfuri rotunde -->
+    <path id="dotArm" d="M0,0 V-40 M0,-24 L-9,-33 M0,-24 L9,-33"/>
+  </defs>
+
+  <rect width="360" height="120" rx="12" fill="#10254a"/>
+
+  <!-- Varianta 1: fulg cu ramuri -->
+  <g id="flake-branched" transform="translate(60,60)" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round">
+    <use href="#branchArm"/>
+    <use href="#branchArm" transform="rotate(60)"/>
+    <use href="#branchArm" transform="rotate(120)"/>
+    <use href="#branchArm" transform="rotate(180)"/>
+    <use href="#branchArm" transform="rotate(240)"/>
+    <use href="#branchArm" transform="rotate(300)"/>
+  </g>
+
+  <!-- Varianta 2: fulg cu vârfuri rotunde -->
+  <g id="flake-dotted" transform="translate(180,60)" stroke="#dbeafe" stroke-width="4" stroke-linecap="round">
+    <g fill="none">
+      <use href="#dotArm"/>
+      <use href="#dotArm" transform="rotate(60)"/>
+      <use href="#dotArm" transform="rotate(120)"/>
+      <use href="#dotArm" transform="rotate(180)"/>
+      <use href="#dotArm" transform="rotate(240)"/>
+      <use href="#dotArm" transform="rotate(300)"/>
+    </g>
+    <g fill="#ffffff" stroke="none">
+      <circle cx="0" cy="-44" r="5"/>
+      <circle cx="38" cy="-22" r="5"/>
+      <circle cx="38" cy="22" r="5"/>
+      <circle cx="0" cy="44" r="5"/>
+      <circle cx="-38" cy="22" r="5"/>
+      <circle cx="-38" cy="-22" r="5"/>
+      <circle cx="0" cy="0" r="8"/>
+    </g>
+  </g>
+
+  <!-- Varianta 3: cristal hexagonal -->
+  <g id="flake-crystal" transform="translate(300,60)" fill="none" stroke="#bfdbfe" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <polygon points="0,-22 19,-11 19,11 0,22 -19,11 -19,-11"/>
+    <path d="M0,-46 V46 M-40,-23 L40,23 M-40,23 L40,-23"/>
+    <polygon points="0,-10 9,-5 9,5 0,10 -9,5 -9,-5" fill="#ffffff"/>
+  </g>
+</svg>
