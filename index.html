@@ -20,17 +20,14 @@
   <!-- Stiluri personalizate -->
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="winter-bg text-light d-flex flex-column min-vh-100">
+<body class="winter-bg d-flex flex-column min-vh-100">
 
   <!-- Header / Navbar -->
-  <header class="py-4 border-bottom border-light border-opacity-10">
+  <header class="py-3">
     <div class="container text-center">
-      <span class="badge rounded-pill text-bg-danger px-3 py-2 mb-2 shadow-sm">
-        <i class="bi bi-snow2 me-1"></i> Ediție de Crăciun
-      </span>
-      <h1 class="display-5 fw-bold mb-2">Santa Claus / Saint Nicholas</h1>
-      <p class="lead text-light text-opacity-75 mb-0">
-        Animații GIMP, muzică de fundal și hartă interactivă de imagini
+      <h1>Santa Claus / Saint Nicholas</h1>
+      <p class="mb-0">
+        Animatii GIMP, muzica si harta de imagini
       </p>
     </div>
   </header>
@@ -47,13 +44,12 @@
           <button
             id="btn-scene-1"
             type="button"
-            class="btn btn-success btn-lg w-100 scene-btn btn-tree py-3 shadow d-flex align-items-center justify-content-center gap-2"
+            class="btn btn-success w-100 scene-btn btn-tree py-2"
             data-scene="scene1"
             aria-pressed="false"
           >
-            <i class="bi bi-tree-fill fs-5"></i>
-            <span class="fw-semibold">1. Moș Crăciun și Bradul</span>
-            <span class="badge rounded-pill text-bg-light ms-1">Audio 1</span>
+            <span>1. Mos Craciun si Bradul</span>
+            <span>(Audio 1)</span>
           </button>
         </div>
 
@@ -62,13 +58,12 @@
           <button
             id="btn-scene-2"
             type="button"
-            class="btn btn-danger btn-lg w-100 scene-btn btn-reindeer py-3 shadow d-flex align-items-center justify-content-center gap-2"
+            class="btn btn-danger w-100 scene-btn btn-reindeer py-2"
             data-scene="scene2"
             aria-pressed="false"
           >
-            <i class="bi bi-stars fs-5 text-warning"></i>
-            <span class="fw-semibold">2. Moș Crăciun cu Renii</span>
-            <span class="badge rounded-pill text-bg-warning text-dark ms-1">Audio 2</span>
+            <span>2. Mos Craciun cu Renii</span>
+            <span>(Audio 2)</span>
           </button>
         </div>
 
@@ -77,13 +72,12 @@
           <button
             id="btn-scene-3"
             type="button"
-            class="btn btn-info btn-lg w-100 scene-btn btn-snow py-3 shadow d-flex align-items-center justify-content-center gap-2"
+            class="btn btn-info w-100 scene-btn btn-snow py-2"
             data-scene="scene3"
             aria-pressed="false"
           >
-            <i class="bi bi-snow fs-5"></i>
-            <span class="fw-semibold">3. Ninsoare și Ornamente</span>
-            <span class="badge rounded-pill text-bg-light ms-1">Audio 3</span>
+            <span>3. Ninsoare si Ornamente</span>
+            <span>(Audio 3)</span>
           </button>
         </div>
 
@@ -92,14 +86,14 @@
 
     <!-- Scena de Afișare Dinamică a Animațiilor -->
     <section aria-label="Afișare animație" class="mb-4">
-      <div class="card glass-card border-light border-opacity-25 shadow-lg">
-        <div class="card-body p-4 text-center">
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-            <h2 id="scene-title" class="h4 fw-semibold mb-0 text-start">
-              Alege o scenă folosind butoanele de mai sus
+      <div class="card glass-card">
+        <div class="card-body p-3 text-center">
+          <div class="mb-3">
+            <h2 id="scene-title" class="h4">
+              Alege o scena cu butoanele de sus
             </h2>
-            <span id="scene-badge" class="badge rounded-pill text-bg-secondary d-none">
-              Scenă activă
+            <span id="scene-badge" class="badge text-bg-secondary d-none">
+              Scena activa
             </span>
           </div>
 
@@ -107,13 +101,12 @@
             id="animation-stage"
             class="animation-stage mx-auto d-flex flex-column align-items-center justify-content-center"
           >
-            <p class="text-light text-opacity-75 mb-0">
-              <i class="bi bi-film fs-1 d-block mb-2"></i>
-              Aici va fi încărcată dinamic animația selectată (<code>.gif</code>).
+            <p class="mb-0">
+              Aici apare animatia (<code>.gif</code>)
             </p>
           </div>
 
-          <p id="scene-caption" class="small text-light text-opacity-75 mt-3 mb-0 d-none"></p>
+          <p id="scene-caption" class="small mt-3 mb-0 d-none"></p>
 
           <!-- Membru 3: Harta de imagini. Coordonatele sunt pentru o imagine de 700×394 px;
                js/main.js le recalculează automat când imaginea este redimensionată. -->
@@ -131,30 +124,58 @@
             <area shape="rect" coords="450,235,580,350" href="#" data-object="sack"
                   alt="Sacul lui Moș Crăciun" title="Sacul lui Moș Crăciun" />
           </map>
+
+          <!-- harta pt scena 1 (imaginea e 800x400) -->
+          <map name="tree-map" id="tree-map">
+            <area shape="circle" coords="672,32,24" href="#" data-object="star"
+                  alt="Steaua din varful bradului" title="Steaua din varful bradului" />
+            <area shape="rect" coords="566,326,610,366" href="#" data-object="gift"
+                  alt="Cadoul rosu" title="Cadoul rosu" />
+            <area shape="rect" coords="697,346,729,368" href="#" data-object="gift"
+                  alt="Cadoul mov" title="Cadoul mov" />
+            <area shape="rect" coords="731,333,780,368" href="#" data-object="gift"
+                  alt="Cadoul albastru" title="Cadoul albastru" />
+            <area shape="rect" coords="655,326,688,358" href="#" data-object="trunk"
+                  alt="Trunchiul bradului" title="Trunchiul bradului" />
+            <area shape="poly" coords="672,40,622,135,595,190,570,250,545,310,560,330,785,330,798,310,775,262,748,195,722,135"
+                  href="#" data-object="tree" alt="Bradul de Craciun" title="Bradul de Craciun" />
+          </map>
+
+          <!-- harta pt scena 2 (imaginea e 800x450) -->
+          <map name="reindeer-map" id="reindeer-map">
+            <area shape="circle" coords="660,92,48" href="#" data-object="moon"
+                  alt="Luna plina" title="Luna plina" />
+            <area shape="rect" coords="0,260,800,415" href="#" data-object="sleigh"
+                  alt="Sania lui Mos Craciun si renul" title="Sania lui Mos Craciun si renul" />
+            <area shape="rect" coords="0,415,800,450" href="#" data-object="snow"
+                  alt="Zapada" title="Zapada" />
+            <area shape="rect" coords="0,0,560,260" href="#" data-object="sky"
+                  alt="Cerul instelat" title="Cerul instelat" />
+          </map>
         </div>
       </div>
     </section>
 
     <!-- Bara de Control Audio (Implementare Membru 2) -->
     <section id="audio-panel" aria-label="Control audio" class="mb-3">
-      <div class="card glass-card border-light border-opacity-25 shadow">
+      <div class="card glass-card">
         <div class="card-body p-3 p-md-4">
           <div class="row align-items-center g-3">
 
             <!-- Status melodie curentă -->
             <div class="col-12 col-lg-5 d-flex align-items-center gap-3">
-              <div id="audio-indicator" class="audio-indicator d-flex align-items-center justify-content-center rounded-circle">
+              <div id="audio-indicator" class="audio-indicator d-flex align-items-center justify-content-center">
                 <i class="bi bi-music-note-beamed fs-5"></i>
               </div>
               <div class="overflow-hidden">
-                <div class="small text-uppercase text-warning fw-semibold tracking-wide">
-                  Control Audio (Membru 2)
+                <div class="small text-warning">
+                  Control Audio
                 </div>
-                <div id="audio-status" class="fw-medium text-truncate">
-                  Nicio melodie nu rulează momentan.
+                <div id="audio-status" class="text-truncate">
+                  Nicio melodie nu ruleaza momentan.
                 </div>
-                <div id="audio-substatus" class="small text-light text-opacity-50 text-truncate">
-                  Apasă un buton de scenă pentru a porni muzica de fundal.
+                <div id="audio-substatus" class="small text-truncate">
+                  Apasa un buton ca sa porneasca muzica.
                 </div>
               </div>
             </div>
@@ -164,7 +185,7 @@
               <button
                 id="btn-audio-toggle"
                 type="button"
-                class="btn btn-warning btn-sm px-3 fw-semibold"
+                class="btn btn-warning btn-sm px-3"
                 disabled
                 aria-label="Redă sau pune pe pauză melodia"
               >
@@ -194,7 +215,7 @@
 
             <!-- Slider volum -->
             <div class="col-12 col-sm-6 col-lg-3 d-flex align-items-center gap-2">
-              <label for="audio-volume" class="small text-light text-opacity-75 mb-0 text-nowrap">
+              <label for="audio-volume" class="small mb-0 text-nowrap">
                 Volum
               </label>
               <input
@@ -206,7 +227,7 @@
                 value="70"
                 aria-label="Reglare volum"
               />
-              <span id="audio-volume-value" class="small text-light text-opacity-75 volume-label">
+              <span id="audio-volume-value" class="small volume-label">
                 70%
               </span>
             </div>
@@ -219,9 +240,9 @@
   </main>
 
   <!-- Footer -->
-  <footer class="py-3 text-center border-top border-light border-opacity-10 text-light text-opacity-50 small">
+  <footer class="py-3 text-center small">
     <div class="container">
-      Proiect Santa Claus / Saint Nicholas &bull; Realizat cu Bootstrap 5, SVG, GIMP &amp; JavaScript
+      Proiect Santa Claus / Saint Nicholas - facut cu Bootstrap, SVG, GIMP si JavaScript
     </div>
   </footer>
 

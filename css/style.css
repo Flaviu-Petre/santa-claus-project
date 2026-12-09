@@ -1,148 +1,124 @@
-/* =========================================================
-   Stiluri – Santa Claus / Saint Nicholas
-   Framework: Bootstrap 5
-   Include stilizările UI pentru Membru 2 (Butonul 2, scena
-   dinamică pentru reni și panoul de control audio)
-   ========================================================= */
+/* style pt proiect santa claus */
+/* ceva e facut de noi, ceva e din bootstrap */
 
-:root {
-  --night-top: #0b162c;
-  --night-mid: #14284b;
-  --night-bottom: #1d3557;
-  --festive-red: #c1121f;
-  --festive-red-bright: #e63946;
-  --festive-gold: #f4c430;
-  --festive-green: #1b6b45;
+body {
+  background-color: #1a3a6b;
+  color: white;
+  font-family: "Times New Roman", serif;
+  font-size: 18px;
+}
+
+h1 {
+  font-family: "Comic Sans MS", cursive;
+  color: yellow;
+  text-shadow: 2px 2px red;
+}
+
+h2 {
+  font-family: Arial;
+  color: #ff9999;
+}
+
+header {
+  background-color: darkred;
+  border-bottom: 5px solid white;
+}
+
+footer {
+  background-color: darkred;
+  border-top: 5px solid white;
+  color: white;
 }
 
 .winter-bg {
-  background: linear-gradient(180deg, var(--night-top) 0%, var(--night-mid) 55%, var(--night-bottom) 100%);
+  background-color: #1a3a6b;
 }
 
+/* cardurile */
 .glass-card {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-radius: 1rem;
-  color: #ffffff;
+  background-color: #2b4d85;
+  border: 3px solid white;
+  color: white;
 }
 
-/* =========================================================
-   Butoane Scene & Stilizare Butonul 2 (Membru 2)
-   ========================================================= */
-
+/* butoane */
 .scene-btn {
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  border-radius: 0.85rem;
+  border-radius: 0;
+  border: 3px outset #cccccc;
+  font-family: Arial;
+  font-size: 18px;
 }
 
 .scene-btn:hover {
-  transform: translateY(-3px);
+  border-style: inset;
 }
 
 .btn-reindeer {
-  background: linear-gradient(135deg, var(--festive-red-bright) 0%, var(--festive-red) 100%);
-  border: 2px solid rgba(244, 196, 48, 0.65);
-  box-shadow: 0 6px 20px rgba(193, 18, 31, 0.35);
+  background-color: red;
+  color: white;
 }
 
-.btn-reindeer:hover,
-.btn-reindeer:focus-visible {
-  background: linear-gradient(135deg, #f04754 0%, #c1121f 100%);
-  border-color: var(--festive-gold);
-  box-shadow: 0 10px 26px rgba(244, 196, 48, 0.3);
+.btn-reindeer:hover {
+  background-color: #ff6666;
+  color: black;
 }
 
-/* Butonul 1 (Membru 1) – verde de brad */
 .btn-tree {
-  color: #fff;
-  background: linear-gradient(135deg, #2e9e4f 0%, #146c2e 100%);
-  border: 2px solid rgba(244, 196, 48, 0.65);
-  box-shadow: 0 6px 20px rgba(20, 108, 46, 0.4);
+  background-color: green;
+  color: white;
 }
 
-.btn-tree:hover,
-.btn-tree:focus-visible {
-  color: #fff;
-  background: linear-gradient(135deg, #3cc263 0%, #1a8a3b 100%);
-  border-color: var(--festive-gold);
-  box-shadow: 0 10px 26px rgba(60, 194, 99, 0.4);
+.btn-tree:hover {
+  background-color: lightgreen;
+  color: black;
 }
 
-/* Butonul 3 (Membru 3) */
 .btn-snow {
-  background: linear-gradient(135deg, #e0f7ff 0%, #67d5f5 100%);
-  border: 2px solid rgba(255, 255, 255, 0.75);
-  box-shadow: 0 6px 20px rgba(103, 213, 245, 0.3);
+  background-color: lightblue;
+  color: black;
 }
 
-.btn-snow:hover,
-.btn-snow:focus-visible {
-  background: linear-gradient(135deg, #ffffff 0%, #8be0f9 100%);
-  border-color: #ffffff;
-  box-shadow: 0 10px 26px rgba(103, 213, 245, 0.5);
+.btn-snow:hover {
+  background-color: white;
+  color: black;
 }
 
 .scene-btn.is-active {
-  box-shadow: 0 0 0 0.25rem rgba(244, 196, 48, 0.45), 0 10px 26px rgba(0, 0, 0, 0.35);
-  border-color: var(--festive-gold) !important;
+  border: 4px solid yellow !important;
 }
 
-/* =========================================================
-   Scena de Afișare Dinamică a Animațiilor
-   ========================================================= */
-
+/* aici apare gif-ul */
 .animation-stage {
   min-height: 360px;
   max-width: 780px;
-  border-radius: 0.85rem;
-  border: 1px dashed rgba(255, 255, 255, 0.25);
-  background: rgba(5, 12, 28, 0.55);
-  padding: 1.25rem;
+  border: 2px dashed white;
+  background-color: black;
+  padding: 10px;
   overflow: hidden;
   position: relative;
 }
 
 .animation-stage.has-scene {
-  border-style: solid;
-  border-color: rgba(244, 196, 48, 0.45);
+  border: 2px solid yellow;
 }
 
 .scene-animation {
   max-width: 100%;
   max-height: 400px;
-  border-radius: 0.65rem;
-  animation: fadeInScene 0.35s ease-out;
 }
 
-@keyframes fadeInScene {
-  from {
-    opacity: 0;
-    transform: scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Imaginea cu hartă interactivă (Membru 3). Fără border/padding și fără
-   max-height, ca zonele <area> să se suprapună exact peste desen. */
 .snow-map-image {
-  border-radius: 0.65rem;
-  animation: fadeInScene 0.35s ease-out;
+  /* fara nimic aici ca sa mearga harta */
 }
 
-/* Previzualizare SVG automată (fallback până la adăugarea reindeer.gif din GIMP) */
+/* svg-urile daca nu avem gif */
 .svg-preview-stage {
   position: relative;
   width: 100%;
   max-width: 720px;
   aspect-ratio: 16 / 9;
-  border-radius: 0.65rem;
   overflow: hidden;
   background: url("../assets/svg/winter_night_bg.svg") center / cover no-repeat;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
 .svg-flying-group {
@@ -159,14 +135,12 @@
 .svg-sleigh {
   width: 56%;
   height: auto;
-  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
 }
 
 .svg-reindeer {
   width: 40%;
   height: auto;
   margin-left: -4%;
-  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
   animation: reindeerBob 1.2s ease-in-out infinite alternate;
 }
 
@@ -191,41 +165,43 @@
   }
 }
 
-/* =========================================================
-   Panou Control Audio (Membru 2)
-   ========================================================= */
+/* badge-ul (il schimba js-ul) */
+#scene-badge {
+  border-radius: 0;
+  font-family: Arial;
+  font-size: 14px;
+}
 
+/* audio */
 .audio-indicator {
   width: 46px;
   height: 46px;
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: var(--festive-gold);
-  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  background-color: #444;
+  border: 2px solid white;
+  color: yellow;
 }
 
 .audio-indicator.is-playing {
-  background: rgba(244, 196, 48, 0.22);
-  border-color: var(--festive-gold);
-  box-shadow: 0 0 16px rgba(244, 196, 48, 0.45);
-  animation: pulseAudio 1.4s ease-in-out infinite;
-}
-
-@keyframes pulseAudio {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.08);
-  }
+  background-color: green;
+  border-color: yellow;
 }
 
 .tracking-wide {
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
 }
 
 .volume-label {
   min-width: 38px;
   text-align: right;
+}
+
+/* modal */
+.modal-content {
+  border: 3px solid white;
+  border-radius: 0;
+}
+
+.btn {
+  border-radius: 0;
 }

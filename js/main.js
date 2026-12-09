@@ -48,15 +48,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const img = document.createElement('img');
     img.alt = 'Animație GIMP: Moș Crăciun în sanie trasă de reni';
-    img.className = 'img-fluid scene-animation shadow';
+    img.width = 800;
+    img.height = 450;
+    img.className = 'img-fluid snow-map-image shadow';
+    img.setAttribute('usemap', '#reindeer-map');
+    img.dataset.baseWidth = '800';
 
     img.onload = () => {
       // Ignorăm răspunsul întârziat dacă utilizatorul a trecut deja la altă scenă
       if (!img.isConnected) return;
 
       sceneCaption.innerHTML =
-        '<i class="bi bi-check-circle-fill text-success me-1"></i>' +
-        'Animația <code>assets/images/reindeer.gif</code> (GIMP) a fost încărcată dinamic.';
+        '<i class="bi bi-hand-index-thumb-fill text-warning me-1"></i>' +
+        'Apasa pe <strong>luna</strong>, <strong>sanie</strong>, <strong>cer</strong> sau <strong>zapada</strong>.';
       sceneCaption.classList.remove('d-none');
     };
 
@@ -82,6 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     img.src = 'assets/images/reindeer.gif';
     animationStage.appendChild(img);
+    watchMapImage(img);
 
     // Pornire automată Melodia 2 (oprește automat melodia anterioară)
     if (window.AudioController) {
@@ -112,14 +117,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const img = document.createElement('img');
     img.alt = 'Animație GIMP: Moș Crăciun lângă bradul împodobit cu luminițe';
-    img.className = 'img-fluid scene-animation shadow';
+    img.width = 800;
+    img.height = 400;
+    img.className = 'img-fluid snow-map-image shadow';
+    img.setAttribute('usemap', '#tree-map');
+    img.dataset.baseWidth = '800';
 
     img.onload = () => {
       if (!img.isConnected) return;
 
       sceneCaption.innerHTML =
-        '<i class="bi bi-check-circle-fill text-success me-1"></i>' +
-        'Animația <code>assets/images/santa_tree.gif</code> (GIMP) a fost încărcată dinamic.';
+        '<i class="bi bi-hand-index-thumb-fill text-warning me-1"></i>' +
+        'Apasa pe <strong>stea</strong>, <strong>brad</strong> sau <strong>cadouri</strong>.';
       sceneCaption.classList.remove('d-none');
     };
 
@@ -136,6 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     img.src = 'assets/images/santa_tree.gif';
     animationStage.appendChild(img);
+    watchMapImage(img);
 
     if (window.AudioController) {
       window.AudioController.playTrack('track1');
@@ -154,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const SNOW_WIDTH = 700; // lățimea pentru care sunt definite coordonatele <area>
   const SNOW_HEIGHT = 394;
 
-  const mapAreas = Array.from(document.querySelectorAll('#christmas-map area'));
+  const mapAreas = Array.from(document.querySelectorAll('map area'));
   const mapModal = document.getElementById('map-modal');
   const mapModalIcon = document.getElementById('map-modal-icon');
   const mapModalTitle = document.getElementById('map-modal-title');
@@ -172,6 +182,34 @@ document.addEventListener('DOMContentLoaded', () => {
     sack: {
       icon: 'bi-gift-fill',
       text: 'În sacul său, Moș Crăciun poartă cadourile pentru copiii din întreaga lume.'
+    },
+    tree: {
+      icon: 'bi-tree-fill',
+      text: 'Bradul de Craciun e verde tot anul, de aceea oamenii il considera simbol al vietii.'
+    },
+    trunk: {
+      icon: 'bi-tree-fill',
+      text: 'Trunchiul bradului. Sub brad se pun cadourile in noaptea de Craciun.'
+    },
+    gift: {
+      icon: 'bi-gift-fill',
+      text: 'Cadourile se lasa sub brad si se deschid in dimineata de Craciun.'
+    },
+    moon: {
+      icon: 'bi-moon-stars-fill',
+      text: 'Luna plina lumineaza drumul lui Mos Craciun in noaptea de Ajun.'
+    },
+    sleigh: {
+      icon: 'bi-stars',
+      text: 'Mos Craciun zboara cu sania trasa de reni si imparte cadouri in toata lumea. Renul din fata are nasul rosu!'
+    },
+    sky: {
+      icon: 'bi-stars',
+      text: 'Cerul instelat de Craciun. Se spune ca stelele il ajuta pe Mos Craciun sa gaseasca drumul.'
+    },
+    snow: {
+      icon: 'bi-snow',
+      text: 'Zapada de pe dealuri. Fara zapada nu e Craciun adevarat :)'
     }
   };
 
@@ -192,14 +230,16 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /**
-   * Adaptează coordonatele <area> la dimensiunea afișată a imaginii.
+   * Adaptează coordonatele <area> ale hărții imaginii la dimensiunea afișată.
    * Browserul nu face acest lucru automat pentru imaginile responsive.
    */
   function scaleImageMap(img) {
-    const scale = img.clientWidth / SNOW_WIDTH;
-    if (!scale) return;
+    const baseWidth = Number(img.dataset.baseWidth);
+    const mapName = (img.getAttribute('usemap') || '').replace('#', '');
+    const scale = img.clientWidth / baseWidth;
+    if (!scale || !mapName) return;
 
-    mapAreas.forEach((area) => {
+    document.querySelectorAll(`map[name="${mapName}"] area`).forEach((area) => {
       area.coords = area.dataset.baseCoords
         .split(',')
         .map((value) => Math.round(Number(value) * scale))
@@ -210,6 +250,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const mapResizeObserver = new ResizeObserver((entries) => {
     entries.forEach((entry) => scaleImageMap(entry.target));
   });
+
+  function watchMapImage(img) {
+    mapResizeObserver.disconnect();
+    mapResizeObserver.observe(img);
+  }
 
   /**
    * Încarcă dinamic assets/images/snow.gif cu usemap="#christmas-map".
@@ -232,6 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
     img.height = SNOW_HEIGHT;
     img.className = 'img-fluid snow-map-image shadow';
     img.setAttribute('usemap', '#christmas-map');
+    img.dataset.baseWidth = String(SNOW_WIDTH);
 
     img.onload = () => {
       if (!img.isConnected) return;
@@ -252,8 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
     img.src = SNOW_GIF;
     animationStage.appendChild(img);
 
-    mapResizeObserver.disconnect();
-    mapResizeObserver.observe(img);
+    watchMapImage(img);
 
     // Pornire automată Melodia 3 (oprește automat melodia anterioară)
     if (window.AudioController) {
