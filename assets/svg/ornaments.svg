@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 140" width="420" height="140">
+  <!-- Globuri de Crăciun (Membru 3) -->
+  <defs>
+    <radialGradient id="ballRed" cx="35%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#ff8a94"/>
+      <stop offset="55%" stop-color="#d90429"/>
+      <stop offset="100%" stop-color="#6a040f"/>
+    </radialGradient>
+    <radialGradient id="ballGold" cx="35%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#fff3b0"/>
+      <stop offset="55%" stop-color="#f4b400"/>
+      <stop offset="100%" stop-color="#8a5a00"/>
+    </radialGradient>
+    <radialGradient id="ballBlue" cx="35%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#a9d6ff"/>
+      <stop offset="55%" stop-color="#1d6fd1"/>
+      <stop offset="100%" stop-color="#0a2f66"/>
+    </radialGradient>
+    <radialGradient id="ballPurple" cx="35%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#e5b8ff"/>
+      <stop offset="55%" stop-color="#8e2fc9"/>
+      <stop offset="100%" stop-color="#3c0a63"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="420" height="140" rx="12" fill="#14532d"/>
+
+  <!-- Agățători -->
+  <g stroke="#f4c430" stroke-width="2" fill="none">
+    <path d="M60,8 V38 M160,8 V38 M260,8 V38 M360,8 V38"/>
+  </g>
+  <g fill="#f4c430">
+    <rect x="52" y="36" width="16" height="12" rx="3"/>
+    <rect x="152" y="36" width="16" height="12" rx="3"/>
+    <rect x="252" y="36" width="16" height="12" rx="3"/>
+    <rect x="352" y="36" width="16" height="12" rx="3"/>
+  </g>
+
+  <!-- Glob roșu cu dungă aurie -->
+  <g id="ornament-red">
+    <circle cx="60" cy="86" r="40" fill="url(#ballRed)"/>
+    <path d="M21,80 Q60,98 99,80" fill="none" stroke="#ffe066" stroke-width="6"/>
+    <ellipse cx="45" cy="68" rx="11" ry="7" fill="#ffffff" opacity="0.55" transform="rotate(-35 45 68)"/>
+  </g>
+
+  <!-- Glob auriu cu zigzag -->
+  <g id="ornament-gold">
+    <circle cx="160" cy="86" r="40" fill="url(#ballGold)"/>
+    <polyline points="121,88 134,76 147,90 160,76 173,90 186,76 199,88" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="145" cy="66" rx="11" ry="7" fill="#ffffff" opacity="0.6" transform="rotate(-35 145 66)"/>
+  </g>
+
+  <!-- Glob albastru cu buline -->
+  <g id="ornament-blue">
+    <circle cx="260" cy="86" r="40" fill="url(#ballBlue)"/>
+    <g fill="#ffffff">
+      <circle cx="236" cy="90" r="4"/>
+      <circle cx="252" cy="100" r="4"/>
+      <circle cx="270" cy="100" r="4"/>
+      <circle cx="286" cy="90" r="4"/>
+    </g>
+    <ellipse cx="245" cy="68" rx="11" ry="7" fill="#ffffff" opacity="0.55" transform="rotate(-35 245 68)"/>
+  </g>
+
+  <!-- Glob violet cu steluță -->
+  <g id="ornament-purple">
+    <circle cx="360" cy="86" r="40" fill="url(#ballPurple)"/>
+    <polygon points="360,72 364,84 377,84 367,92 371,104 360,96 349,104 353,92 343,84 356,84" fill="#ffe066"/>
+    <ellipse cx="345" cy="66" rx="11" ry="7" fill="#ffffff" opacity="0.5" transform="rotate(-35 345 66)"/>
+  </g>
+</svg>

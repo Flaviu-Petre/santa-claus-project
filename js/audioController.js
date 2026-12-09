@@ -147,6 +147,10 @@ class ChristmasAudioController {
         `Fișier: ${trackInfo.src} (${trackInfo.member})`
       );
     } catch (error) {
+      // Redarea a fost întreruptă de o altă acțiune (altă scenă, Stop, Pauză):
+      // nu este un fișier lipsă, deci nu pornim semnalul de test peste melodia nouă.
+      if (error.name === 'AbortError' || this.currentTrackId !== trackId) return;
+
       // Dacă fișierul .mp3 nu a fost încă adăugat în assets/audio/
       console.info(
         `[AudioController] Nu s-a putut încărca ${trackInfo.src}. Se activează modul de test audio.`,

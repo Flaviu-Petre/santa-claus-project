@@ -71,17 +71,18 @@
           </button>
         </div>
 
-        <!-- TODO Membru 3: Finalizare Butonul 3 (snow.gif + track3.mp3 + Image Map) -->
+        <!-- Membru 3: Butonul 3 stilizat Bootstrap 5 (snow.gif + track3.mp3 + Image Map) -->
         <div class="col-12 col-md-4">
           <button
             id="btn-scene-3"
             type="button"
-            class="btn btn-outline-light btn-lg w-100 scene-btn py-3"
+            class="btn btn-info btn-lg w-100 scene-btn btn-snow py-3 shadow d-flex align-items-center justify-content-center gap-2"
             data-scene="scene3"
             aria-pressed="false"
           >
-            <i class="bi bi-snow me-2"></i>
-            3. Ninsoare și Ornamente
+            <i class="bi bi-snow fs-5"></i>
+            <span class="fw-semibold">3. Ninsoare și Ornamente</span>
+            <span class="badge rounded-pill text-bg-light ms-1">Audio 3</span>
           </button>
         </div>
 
@@ -113,7 +114,22 @@
 
           <p id="scene-caption" class="small text-light text-opacity-75 mt-3 mb-0 d-none"></p>
 
-          <!-- TODO Membru 3: Definire <map> și <area> pentru stea, globuri și sacul lui Moș Crăciun -->
+          <!-- Membru 3: Harta de imagini. Coordonatele sunt pentru o imagine de 700×394 px;
+               js/main.js le recalculează automat când imaginea este redimensionată. -->
+          <map name="christmas-map" id="christmas-map">
+            <area shape="circle" coords="220,62,32" href="#" data-object="star"
+                  alt="Steaua din vârful bradului" title="Steaua din vârful bradului" />
+            <area shape="circle" coords="190,170,18" href="#" data-object="ornament"
+                  alt="Globul roșu" title="Globul roșu" />
+            <area shape="circle" coords="255,220,18" href="#" data-object="ornament"
+                  alt="Globul auriu" title="Globul auriu" />
+            <area shape="circle" coords="165,265,18" href="#" data-object="ornament"
+                  alt="Globul albastru" title="Globul albastru" />
+            <area shape="circle" coords="285,285,18" href="#" data-object="ornament"
+                  alt="Globul violet" title="Globul violet" />
+            <area shape="rect" coords="450,235,580,350" href="#" data-object="sack"
+                  alt="Sacul lui Moș Crăciun" title="Sacul lui Moș Crăciun" />
+          </map>
         </div>
       </div>
     </section>
@@ -207,6 +223,27 @@
       Proiect Santa Claus / Saint Nicholas &bull; Realizat cu Bootstrap 5, SVG, GIMP &amp; JavaScript
     </div>
   </footer>
+
+  <!-- Membru 3: Fereastra modală deschisă la click pe o zonă din harta de imagini -->
+  <div class="modal fade" id="map-modal" tabindex="-1" aria-labelledby="map-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-bg-dark border-info">
+        <div class="modal-header border-secondary">
+          <h2 class="modal-title fs-5 d-flex align-items-center gap-2">
+            <i id="map-modal-icon" class="bi text-warning" aria-hidden="true"></i>
+            <span id="map-modal-title"></span>
+          </h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Închide"></button>
+        </div>
+        <div class="modal-body">
+          <p id="map-modal-text" class="mb-0"></p>
+        </div>
+        <div class="modal-footer border-secondary">
+          <button type="button" class="btn btn-info" data-bs-dismiss="modal">Închide</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Bootstrap 5 JS Bundle -->
   <script
