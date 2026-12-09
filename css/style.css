@@ -53,6 +53,22 @@
   box-shadow: 0 10px 26px rgba(244, 196, 48, 0.3);
 }
 
+/* Butonul 1 (Membru 1) – verde de brad */
+.btn-tree {
+  color: #fff;
+  background: linear-gradient(135deg, #2e9e4f 0%, #146c2e 100%);
+  border: 2px solid rgba(244, 196, 48, 0.65);
+  box-shadow: 0 6px 20px rgba(20, 108, 46, 0.4);
+}
+
+.btn-tree:hover,
+.btn-tree:focus-visible {
+  color: #fff;
+  background: linear-gradient(135deg, #3cc263 0%, #1a8a3b 100%);
+  border-color: var(--festive-gold);
+  box-shadow: 0 10px 26px rgba(60, 194, 99, 0.4);
+}
+
 /* Butonul 3 (Membru 3) */
 .btn-snow {
   background: linear-gradient(135deg, #e0f7ff 0%, #67d5f5 100%);

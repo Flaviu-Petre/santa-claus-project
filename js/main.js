@@ -100,28 +100,50 @@ document.addEventListener('DOMContentLoaded', () => {
   // Punct de integrare pregătit pentru Membru 1
   // (conectat deja la AudioController pentru a putea testa oprirea automată)
   // ==========================================================================
-  if (btnScene1) {
-    btnScene1.addEventListener('click', () => {
-      setActiveButton(btnScene1);
-      sceneTitle.textContent = 'Moș Crăciun și Bradul Împodobit';
-      sceneBadge.textContent = 'Membru 1 • Placeholder';
-      sceneBadge.className = 'badge rounded-pill text-bg-success';
-      animationStage.classList.add('has-scene');
+  function loadTreeScene() {
+    setActiveButton(btnScene1);
 
-      // TODO Membru 1: Înlocuiește cu încărcarea fișierului assets/images/santa_tree.gif
+    sceneTitle.textContent = 'Moș Crăciun și Bradul Împodobit';
+    sceneBadge.textContent = 'Membru 1 • Animație & Audio 1';
+    sceneBadge.className = 'badge rounded-pill text-bg-success';
+    animationStage.classList.add('has-scene');
+    animationStage.innerHTML = '';
+    sceneCaption.classList.add('d-none');
+
+    const img = document.createElement('img');
+    img.alt = 'Animație GIMP: Moș Crăciun lângă bradul împodobit cu luminițe';
+    img.className = 'img-fluid scene-animation shadow';
+
+    img.onload = () => {
+      if (!img.isConnected) return;
+
+      sceneCaption.innerHTML =
+        '<i class="bi bi-check-circle-fill text-success me-1"></i>' +
+        'Animația <code>assets/images/santa_tree.gif</code> (GIMP) a fost încărcată dinamic.';
+      sceneCaption.classList.remove('d-none');
+    };
+
+    img.onerror = () => {
+      if (!img.isConnected) return;
+
       animationStage.innerHTML = `
         <div class="py-4 text-light text-opacity-75">
-          <i class="bi bi-tree-fill fs-1 text-success d-block mb-2"></i>
-          <p class="mb-1 fw-semibold">Zona Membrului 1 (<code>santa_tree.gif</code>)</p>
-          <p class="small mb-0">Aici va fi afișată animația cu Moș Crăciun și bradul cu luminițe dinamice.</p>
+          <i class="bi bi-exclamation-triangle-fill fs-1 text-warning d-block mb-2"></i>
+          <p class="mb-0 fw-semibold">Nu s-a putut încărca <code>assets/images/santa_tree.gif</code>.</p>
         </div>
       `;
-      sceneCaption.classList.add('d-none');
+    };
 
-      if (window.AudioController) {
-        window.AudioController.playTrack('track1');
-      }
-    });
+    img.src = 'assets/images/santa_tree.gif';
+    animationStage.appendChild(img);
+
+    if (window.AudioController) {
+      window.AudioController.playTrack('track1');
+    }
+  }
+
+  if (btnScene1) {
+    btnScene1.addEventListener('click', loadTreeScene);
   }
 
   // ==========================================================================
