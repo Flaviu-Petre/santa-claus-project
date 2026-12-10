@@ -1,10 +1,7 @@
 /**
- * ============================================================================
- * Script Principal – Santa Claus / Saint Nicholas
- * ============================================================================
  * - Membru 1: Butonul 1 (santa_tree.gif + track1.mp3)
- * - Membru 2: Butonul 2 (încărcare dinamică reindeer.gif + track2.mp3) [IMPLEMENTAT]
- * - Membru 3: Butonul 3 (snow.gif + track3.mp3 + Image Map) [IMPLEMENTAT]
+ * - Membru 2: Butonul 2 (reindeer.gif + track2.mp3) 
+ * - Membru 3: Butonul 3 (snow.gif + track3.mp3 + Image Map)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -19,9 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const allSceneButtons = [btnScene1, btnScene2, btnScene3].filter(Boolean);
 
-  /**
-   * Marchează vizual butonul activ și actualizează atributul aria-pressed.
-   */
   function setActiveButton(activeBtn) {
     allSceneButtons.forEach((btn) => {
       const isCurrent = btn === activeBtn;
@@ -30,11 +24,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /**
-   * Încarcă dinamic animația Membrului 2 (assets/images/reindeer.gif).
-   * Dacă fișierul .gif exportat din GIMP nu există încă, afișează automat
-   * o previzualizare animată folosind fișierele SVG generate (sleigh.svg + reindeer.svg).
-   */
   function loadReindeerScene() {
     setActiveButton(btnScene2);
 
@@ -43,7 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
     sceneBadge.className = 'badge rounded-pill text-bg-danger';
     animationStage.classList.add('has-scene');
 
-    // Curățăm conținutul anterior din scenă
     animationStage.innerHTML = '';
 
     const img = document.createElement('img');
@@ -55,7 +43,6 @@ document.addEventListener('DOMContentLoaded', () => {
     img.dataset.baseWidth = '800';
 
     img.onload = () => {
-      // Ignorăm răspunsul întârziat dacă utilizatorul a trecut deja la altă scenă
       if (!img.isConnected) return;
 
       sceneCaption.innerHTML =
@@ -64,7 +51,6 @@ document.addEventListener('DOMContentLoaded', () => {
       sceneCaption.classList.remove('d-none');
     };
 
-    // Fallback automat în caz că reindeer.gif lipsește
     img.onerror = () => {
       if (!img.isConnected) return;
 
@@ -88,23 +74,15 @@ document.addEventListener('DOMContentLoaded', () => {
     animationStage.appendChild(img);
     watchMapImage(img);
 
-    // Pornire automată Melodia 2 (oprește automat melodia anterioară)
     if (window.AudioController) {
       window.AudioController.playTrack('track2');
     }
   }
 
-  // ==========================================================================
-  // Event Listener – Butonul 2 (Membru 2)
-  // ==========================================================================
   if (btnScene2) {
     btnScene2.addEventListener('click', loadReindeerScene);
   }
 
-  // ==========================================================================
-  // Punct de integrare pregătit pentru Membru 1
-  // (conectat deja la AudioController pentru a putea testa oprirea automată)
-  // ==========================================================================
   function loadTreeScene() {
     setActiveButton(btnScene1);
 
@@ -156,12 +134,9 @@ document.addEventListener('DOMContentLoaded', () => {
     btnScene1.addEventListener('click', loadTreeScene);
   }
 
-  // ==========================================================================
-  // Membru 3: Ninsoare, ornamente și hartă de imagini (Image Map)
-  // ==========================================================================
   const SNOW_GIF = 'assets/images/snow.gif';
   const SNOW_STILL = 'assets/svg/snow_scene.svg';
-  const SNOW_WIDTH = 700; // lățimea pentru care sunt definite coordonatele <area>
+  const SNOW_WIDTH = 700;
   const SNOW_HEIGHT = 394;
 
   const mapAreas = Array.from(document.querySelectorAll('map area'));
@@ -213,7 +188,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  // Păstrăm coordonatele originale, ca recalcularea să nu acumuleze erori de rotunjire
   mapAreas.forEach((area) => {
     area.dataset.baseCoords = area.getAttribute('coords');
 
@@ -229,10 +203,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /**
-   * Adaptează coordonatele <area> ale hărții imaginii la dimensiunea afișată.
-   * Browserul nu face acest lucru automat pentru imaginile responsive.
-   */
   function scaleImageMap(img) {
     const baseWidth = Number(img.dataset.baseWidth);
     const mapName = (img.getAttribute('usemap') || '').replace('#', '');
@@ -256,11 +226,6 @@ document.addEventListener('DOMContentLoaded', () => {
     mapResizeObserver.observe(img);
   }
 
-  /**
-   * Încarcă dinamic assets/images/snow.gif cu usemap="#christmas-map".
-   * Dacă fișierul .gif nu există încă, afișează scena statică snow_scene.svg,
-   * care are aceeași geometrie, deci harta de imagini funcționează la fel.
-   */
   function loadSnowScene() {
     setActiveButton(btnScene3);
 
@@ -300,7 +265,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     watchMapImage(img);
 
-    // Pornire automată Melodia 3 (oprește automat melodia anterioară)
     if (window.AudioController) {
       window.AudioController.playTrack('track3');
     }
