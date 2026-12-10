@@ -1,63 +1,63 @@
-# 🎅 Proiect Web: Santa Claus / Saint Nicholas
+# 🎅 Web Project: Santa Claus / Saint Nicholas
 
-Proiect realizat în echipă (3 membri) folosind **HTML5**, **Bootstrap 5**, **JavaScript**, **SVG** și animații **GIMP (`.xcf` → `.gif`)**.
+Team project (3 members) built with **HTML5**, **Bootstrap 5**, **JavaScript**, **SVG** and **GIMP animations (`.xcf` → `.gif`)**.
 
 ---
 
-## 📁 Structura Proiectului
+## 📁 Project Structure
 
 ```text
 santa-claus-project/
-├── index.html                  # Pagina principală (schelet Bootstrap 5)
+├── index.html                  # Main page (Bootstrap 5 skeleton)
 ├── css/
-│   └── style.css               # Stiluri personalizate peste Bootstrap 5
+│   └── style.css               # Custom styles on top of Bootstrap 5
 ├── js/
-│   ├── audioController.js      # Gestionare audio (.mp3) – Membru 2
-│   └── main.js                 # Interacțiuni butoane, animații & image map
+│   ├── audioController.js      # Audio handling (.mp3) – Member 2
+│   └── main.js                 # Button interactions, animations & image map
 ├── assets/
-│   ├── svg/                    # Fișiere vectoriale (.svg)
-│   ├── source/                 # Proiecte sursă GIMP (.xcf)
-│   ├── images/                 # Animații finale exportate (.gif)
-│   └── audio/                  # Melodii de fundal (.mp3)
-├── docs/                       # Materiale și notițe pentru prezentarea PowerPoint
+│   ├── svg/                    # Vector files (.svg)
+│   ├── source/                 # GIMP source projects (.xcf)
+│   ├── images/                 # Final exported animations (.gif)
+│   └── audio/                  # Background music (.mp3)
+├── docs/                       # Materials and notes for the PowerPoint presentation
 └── README.md
 ```
 
 ---
 
-## 👥 Împărțirea Atribuțiilor
+## 👥 Division of Responsibilities
 
-### 1. Membru 1 – Moș Crăciun și Bradul + Structura Site-ului
-- **Grafică & Animație:** `assets/svg/santa.svg`, `assets/svg/tree.svg`, proiect sursă `.xcf` în `assets/source/`, animație finală `assets/images/santa_tree.gif`.
-- **Dezvoltare Web:** Finalizare structură `index.html`, implementare **Butonul 1** (afișează `santa_tree.gif` și pornește `assets/audio/track1.mp3`).
-- **Prezentare:** Structura PowerPoint (copertă, introducere, tehnologii) + contribuția proprie.
+### 1. Member 1 – Santa Claus and the Tree + Site Structure
+- **Graphics & Animation:** `assets/svg/santa.svg`, `assets/svg/tree.svg`, `.xcf` source project in `assets/source/`, final animation `assets/images/santa_tree.gif`.
+- **Web Development:** Finalize the `index.html` structure, implement **Button 1** (shows `santa_tree.gif` and starts `assets/audio/track1.mp3`).
+- **Presentation:** PowerPoint structure (cover, introduction, technologies) + own contribution.
 
-### 2. Membru 2 – Moș Crăciun cu Renii + Control Audio
-- **Grafică & Animație:** `assets/svg/sleigh.svg`, `assets/svg/reindeer.svg`, proiect sursă `.xcf` în `assets/source/reindeer.xcf`, animație finală `assets/images/reindeer.gif`.
-- **Dezvoltare Web:** Stilizare **Butonul 2** (Bootstrap 5), afișare dinamică pentru `reindeer.gif`, implementare `js/audioController.js` (oprirea automată a melodiei anterioare și pornirea melodiei selectate `.mp3`).
-- **Prezentare:** Detalii tehnice JavaScript control audio, etapele realizării animațiilor în GIMP + contribuția proprie.
+### 2. Member 2 – Santa Claus and the Reindeer + Audio Control
+- **Graphics & Animation:** `assets/svg/sleigh.svg`, `assets/svg/reindeer.svg`, `.xcf` source project in `assets/source/reindeer.xcf`, final animation `assets/images/reindeer.gif`.
+- **Web Development:** Style **Button 2** (Bootstrap 5), dynamically display `reindeer.gif`, implement `js/audioController.js` (automatically stops the previous track and starts the selected `.mp3` track).
+- **Presentation:** Technical details of the JavaScript audio control, the steps for creating the animations in GIMP + own contribution.
 
-### 3. Membru 3 – Ninsoare și Ornamente + Image Map
-- **Grafică & Animație:** SVG fulgi de nea și globuri în `assets/svg/`, proiect sursă `.xcf` în `assets/source/`, animație finală `assets/images/snow.gif`.
-- **Dezvoltare Web:** Implementare **Butonul 3** (`assets/audio/track3.mp3`), elemente `<map>` și `<area>` (zone clicabile pentru **stea**, **globuri** și **sacul lui Moș Crăciun**).
-- **Prezentare:** Documentare Image Map + concluzii generale și contribuția proprie.
-
----
-
-## 🎵 Convenție Fișiere Audio (`assets/audio/`)
-
-- `track1.mp3` – Melodia 1 (Butonul 1 – Membru 1)
-- `track2.mp3` – Melodia 2 (Butonul 2 – Membru 2)
-- `track3.mp3` – Melodia 3 (Butonul 3 – Membru 3)
+### 3. Member 3 – Snowfall and Ornaments + Image Map
+- **Graphics & Animation:** Snowflake and ornament SVGs in `assets/svg/`, `.xcf` source project in `assets/source/`, final animation `assets/images/snow.gif`.
+- **Web Development:** Implement **Button 3** (`assets/audio/track3.mp3`), `<map>` and `<area>` elements (clickable areas for the **star**, the **ornaments** and **Santa's sack**).
+- **Presentation:** Image Map documentation + general conclusions and own contribution.
 
 ---
 
-## 🚀 Cum rulezi proiectul local
+## 🎵 Audio File Convention (`assets/audio/`)
 
-1. Clonează repository-ul:
+- `track1.mp3` – Track 1 (Button 1 – Member 1)
+- `track2.mp3` – Track 2 (Button 2 – Member 2)
+- `track3.mp3` – Track 3 (Button 3 – Member 3)
+
+---
+
+## 🚀 Running the project locally
+
+1. Clone the repository:
    ```bash
-   git clone <URL_REPO_GITHUB>
+   git clone <GITHUB_REPO_URL>
    cd santa-claus-project
    ```
-2. Deschide `index.html` direct în browser (sau folosește extensia **Live Server** în VS Code).
-3. Înainte să începi să lucrezi, rulează mereu `git pull origin main` pentru a prelua ultimele modificări ale echipei.
+2. Open `index.html` directly in the browser (or use the **Live Server** extension in VS Code).
+3. Before you start working, always run `git pull origin main` to get the team's latest changes.

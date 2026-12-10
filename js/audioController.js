@@ -1,5 +1,5 @@
 /**
- * AudioController – Modul de gestionare audio
+ * AudioController – Audio management module
  */
 
 class ChristmasAudioController {
@@ -86,8 +86,8 @@ class ChristmasAudioController {
     this.currentTrackId = null;
 
     this._updateUi(
-      'Redarea a fost oprită.',
-      'Apasă unul dintre cele 3 butoane pentru a porni o melodie.'
+      'Playback stopped.',
+      'Press one of the 3 buttons to start a track.'
     );
   }
 
@@ -96,7 +96,7 @@ class ChristmasAudioController {
     const targetAudio = this.audioElements[trackId];
 
     if (!trackInfo || !targetAudio) {
-      console.warn(`[AudioController] Piesa necunoscută: ${trackId}`);
+      console.warn(`[AudioController] Unknown track: ${trackId}`);
       return;
     }
 
@@ -119,14 +119,14 @@ class ChristmasAudioController {
       this.isFallbackActive = false;
 
       this._updateUi(
-        `Redare activă: ${trackInfo.title}`,
-        `Fișier: ${trackInfo.src} (${trackInfo.member})`
+        `Now playing: ${trackInfo.title}`,
+        `File: ${trackInfo.src} (${trackInfo.member})`
       );
     } catch (error) {
       if (error.name === 'AbortError' || this.currentTrackId !== trackId) return;
 
       console.info(
-        `[AudioController] Nu s-a putut încărca ${trackInfo.src}. Se activează modul de test audio.`,
+        `[AudioController] Could not load ${trackInfo.src}. Switching to audio test mode.`,
         error
       );
 
@@ -135,8 +135,8 @@ class ChristmasAudioController {
       this._startFallbackChime(trackInfo.fallbackNotes);
 
       this._updateUi(
-        `Mod test audio: ${trackInfo.title}`,
-        `Adaugă fișierul ${trackInfo.src} pentru melodia reală (.mp3).`
+        `Audio test mode: ${trackInfo.title}`,
+        `Add ${trackInfo.src} to hear the real track (.mp3).`
       );
     }
   }
@@ -155,27 +155,27 @@ class ChristmasAudioController {
       }
       this.isPlaying = false;
       this._updateUi(
-        `Pauză: ${trackInfo.title}`,
-        'Apasă Play pentru a relua melodia.'
+        `Paused: ${trackInfo.title}`,
+        'Press Play to resume the track.'
       );
     } else {
       if (this.isFallbackActive) {
         this._startFallbackChime(trackInfo.fallbackNotes);
         this.isPlaying = true;
         this._updateUi(
-          `Mod test audio: ${trackInfo.title}`,
-          `Adaugă fișierul ${trackInfo.src} pentru melodia reală (.mp3).`
+          `Audio test mode: ${trackInfo.title}`,
+          `Add ${trackInfo.src} to hear the real track (.mp3).`
         );
       } else {
         try {
           await currentAudio.play();
           this.isPlaying = true;
           this._updateUi(
-            `Redare activă: ${trackInfo.title}`,
-            `Fișier: ${trackInfo.src} (${trackInfo.member})`
+            `Now playing: ${trackInfo.title}`,
+            `File: ${trackInfo.src} (${trackInfo.member})`
           );
         } catch (err) {
-          console.warn('[AudioController] Eroare la reluarea piesei:', err);
+          console.warn('[AudioController] Error resuming the track:', err);
         }
       }
     }
@@ -223,7 +223,7 @@ class ChristmasAudioController {
     if (this.ui.toggleBtn) {
       this.ui.toggleBtn.disabled = !this.currentTrackId;
       this.ui.toggleBtn.innerHTML = this.isPlaying
-        ? '<i class="bi bi-pause-fill me-1"></i><span>Pauză</span>'
+        ? '<i class="bi bi-pause-fill me-1"></i><span>Pause</span>'
         : '<i class="bi bi-play-fill me-1"></i><span>Play</span>';
     }
 
@@ -306,21 +306,21 @@ class ChristmasAudioController {
 
 const PLAYLIST_CONFIG = {
   track1: {
-    title: 'Melodia 1 – Moș Crăciun și Bradul',
+    title: 'Track 1 – Santa Claus and the Tree',
     src: 'assets/audio/track1.mp3',
-    member: 'Membru 1',
+    member: 'Member 1',
     fallbackNotes: [392.0, 523.25, 523.25, 523.25, 587.33, 659.25, 659.25, 659.25]
   },
   track2: {
-    title: 'Melodia 2 – All I Want For Christmas Is You (Moș Crăciun cu Renii)',
+    title: 'Track 2 – All I Want For Christmas Is You (Santa Claus and the Reindeer)',
     src: 'assets/audio/track2.mp3',
-    member: 'Membru 2',
+    member: 'Member 2',
     fallbackNotes: [659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99, 523.25, 587.33, 659.25]
   },
   track3: {
-    title: 'Melodia 3 – Ninsoare și Ornamente',
+    title: 'Track 3 – Snowfall and Ornaments',
     src: 'assets/audio/track3.mp3',
-    member: 'Membru 3',
+    member: 'Member 3',
     fallbackNotes: [392.0, 523.25, 523.25, 587.33, 523.25, 493.88, 440.0, 440.0]
   }
 };

@@ -1,7 +1,7 @@
 /**
- * - Membru 1: Butonul 1 (santa_tree.gif + track1.mp3)
- * - Membru 2: Butonul 2 (reindeer.gif + track2.mp3) 
- * - Membru 3: Butonul 3 (snow.gif + track3.mp3 + Image Map)
+ * - Member 1: Button 1 (santa_tree.gif + track1.mp3)
+ * - Member 2: Button 2 (reindeer.gif + track2.mp3) 
+ * - Member 3: Button 3 (snow.gif + track3.mp3 + Image Map)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -27,15 +27,15 @@ document.addEventListener('DOMContentLoaded', () => {
   function loadReindeerScene() {
     setActiveButton(btnScene2);
 
-    sceneTitle.textContent = 'Moș Crăciun cu Renii – Sania Zburătoare';
-    sceneBadge.textContent = 'Membru 2 • Animație & Audio 2';
+    sceneTitle.textContent = 'Santa Claus and the Reindeer – The Flying Sleigh';
+    sceneBadge.textContent = 'Member 2 • Animation & Audio 2';
     sceneBadge.className = 'badge rounded-pill text-bg-danger';
     animationStage.classList.add('has-scene');
 
     animationStage.innerHTML = '';
 
     const img = document.createElement('img');
-    img.alt = 'Animație GIMP: Moș Crăciun în sanie trasă de reni';
+    img.alt = 'GIMP animation: Santa Claus in a sleigh pulled by reindeer';
     img.width = 800;
     img.height = 450;
     img.className = 'img-fluid snow-map-image shadow';
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       sceneCaption.innerHTML =
         '<i class="bi bi-hand-index-thumb-fill text-warning me-1"></i>' +
-        'Apasa pe <strong>luna</strong>, <strong>sanie</strong>, <strong>cer</strong> sau <strong>zapada</strong>.';
+        'Click the <strong>moon</strong>, <strong>sleigh</strong>, <strong>sky</strong> or <strong>snow</strong>.';
       sceneCaption.classList.remove('d-none');
     };
 
@@ -55,18 +55,18 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!img.isConnected) return;
 
       animationStage.innerHTML = `
-        <div class="svg-preview-stage" role="img" aria-label="Previzualizare SVG: Sania lui Moș Crăciun și renul">
+        <div class="svg-preview-stage" role="img" aria-label="SVG preview: Santa's sleigh and the reindeer">
           <div class="svg-flying-group">
-            <img src="assets/svg/sleigh.svg" alt="Sania lui Moș Crăciun (SVG)" class="svg-sleigh" />
-            <img src="assets/svg/reindeer.svg" alt="Renul lui Moș Crăciun (SVG)" class="svg-reindeer" />
+            <img src="assets/svg/sleigh.svg" alt="Santa's sleigh (SVG)" class="svg-sleigh" />
+            <img src="assets/svg/reindeer.svg" alt="Santa's reindeer (SVG)" class="svg-reindeer" />
           </div>
         </div>
       `;
 
       sceneCaption.innerHTML =
         '<i class="bi bi-info-circle-fill text-warning me-1"></i>' +
-        'Mod previzualizare SVG (<code>sleigh.svg</code> + <code>reindeer.svg</code>). ' +
-        'Când adaugi <code>assets/images/reindeer.gif</code> exportat din GIMP, acesta va fi afișat automat aici.';
+        'SVG preview mode (<code>sleigh.svg</code> + <code>reindeer.svg</code>). ' +
+        'Once you add <code>assets/images/reindeer.gif</code> exported from GIMP, it will be shown here automatically.';
       sceneCaption.classList.remove('d-none');
     };
 
@@ -86,15 +86,15 @@ document.addEventListener('DOMContentLoaded', () => {
   function loadTreeScene() {
     setActiveButton(btnScene1);
 
-    sceneTitle.textContent = 'Moș Crăciun și Bradul Împodobit';
-    sceneBadge.textContent = 'Membru 1 • Animație & Audio 1';
+    sceneTitle.textContent = 'Santa Claus and the Decorated Tree';
+    sceneBadge.textContent = 'Member 1 • Animation & Audio 1';
     sceneBadge.className = 'badge rounded-pill text-bg-success';
     animationStage.classList.add('has-scene');
     animationStage.innerHTML = '';
     sceneCaption.classList.add('d-none');
 
     const img = document.createElement('img');
-    img.alt = 'Animație GIMP: Moș Crăciun lângă bradul împodobit cu luminițe';
+    img.alt = 'GIMP animation: Santa Claus next to a tree decorated with lights';
     img.width = 800;
     img.height = 400;
     img.className = 'img-fluid snow-map-image shadow';
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       sceneCaption.innerHTML =
         '<i class="bi bi-hand-index-thumb-fill text-warning me-1"></i>' +
-        'Apasa pe <strong>stea</strong>, <strong>brad</strong> sau <strong>cadouri</strong>.';
+        'Click the <strong>star</strong>, <strong>tree</strong> or <strong>presents</strong>.';
       sceneCaption.classList.remove('d-none');
     };
 
@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
       animationStage.innerHTML = `
         <div class="py-4 text-light text-opacity-75">
           <i class="bi bi-exclamation-triangle-fill fs-1 text-warning d-block mb-2"></i>
-          <p class="mb-0 fw-semibold">Nu s-a putut încărca <code>assets/images/santa_tree.gif</code>.</p>
+          <p class="mb-0 fw-semibold">Could not load <code>assets/images/santa_tree.gif</code>.</p>
         </div>
       `;
     };
@@ -148,43 +148,43 @@ document.addEventListener('DOMContentLoaded', () => {
   const MAP_INFO = {
     star: {
       icon: 'bi-star-fill',
-      text: 'Steaua din vârful bradului amintește de Steaua din Betleem, care i-a călăuzit pe magi.'
+      text: 'The star on top of the tree recalls the Star of Bethlehem, which guided the Magi.'
     },
     ornament: {
       icon: 'bi-circle-fill',
-      text: 'Globurile împodobesc bradul de Crăciun. La început, în pomi se atârnau mere și nuci, înlocuite mai târziu de globuri din sticlă.'
+      text: 'Ornaments decorate the Christmas tree. At first, apples and nuts were hung on the trees; they were later replaced by glass baubles.'
     },
     sack: {
       icon: 'bi-gift-fill',
-      text: 'În sacul său, Moș Crăciun poartă cadourile pentru copiii din întreaga lume.'
+      text: 'In his sack, Santa Claus carries presents for children all over the world.'
     },
     tree: {
       icon: 'bi-tree-fill',
-      text: 'Bradul de Craciun e verde tot anul, de aceea oamenii il considera simbol al vietii.'
+      text: 'The Christmas tree stays green all year, which is why people see it as a symbol of life.'
     },
     trunk: {
       icon: 'bi-tree-fill',
-      text: 'Trunchiul bradului. Sub brad se pun cadourile in noaptea de Craciun.'
+      text: 'The tree trunk. Presents are placed under the tree on Christmas night.'
     },
     gift: {
       icon: 'bi-gift-fill',
-      text: 'Cadourile se lasa sub brad si se deschid in dimineata de Craciun.'
+      text: 'Presents are left under the tree and opened on Christmas morning.'
     },
     moon: {
       icon: 'bi-moon-stars-fill',
-      text: 'Luna plina lumineaza drumul lui Mos Craciun in noaptea de Ajun.'
+      text: 'The full moon lights the way for Santa Claus on Christmas Eve.'
     },
     sleigh: {
       icon: 'bi-stars',
-      text: 'Mos Craciun zboara cu sania trasa de reni si imparte cadouri in toata lumea. Renul din fata are nasul rosu!'
+      text: 'Santa Claus flies in a sleigh pulled by reindeer and hands out presents all over the world. The lead reindeer has a red nose!'
     },
     sky: {
       icon: 'bi-stars',
-      text: 'Cerul instelat de Craciun. Se spune ca stelele il ajuta pe Mos Craciun sa gaseasca drumul.'
+      text: 'The starry Christmas sky. They say the stars help Santa Claus find his way.'
     },
     snow: {
       icon: 'bi-snow',
-      text: 'Zapada de pe dealuri. Fara zapada nu e Craciun adevarat :)'
+      text: 'Snow on the hills. It is not a real Christmas without snow :)'
     }
   };
 
@@ -229,15 +229,15 @@ document.addEventListener('DOMContentLoaded', () => {
   function loadSnowScene() {
     setActiveButton(btnScene3);
 
-    sceneTitle.textContent = 'Ninsoare, Ornamente și Hartă de Imagini';
-    sceneBadge.textContent = 'Membru 3 • Image Map & Audio 3';
+    sceneTitle.textContent = 'Snowfall, Ornaments and Image Map';
+    sceneBadge.textContent = 'Member 3 • Image Map & Audio 3';
     sceneBadge.className = 'badge rounded-pill text-bg-info';
     animationStage.classList.add('has-scene');
     animationStage.innerHTML = '';
     sceneCaption.classList.add('d-none');
 
     const img = document.createElement('img');
-    img.alt = 'Brad împodobit cu stea și globuri, lângă sacul lui Moș Crăciun, sub ninsoare';
+    img.alt = 'Tree decorated with a star and ornaments, next to Santa\'s sack, under falling snow';
     img.width = SNOW_WIDTH;
     img.height = SNOW_HEIGHT;
     img.className = 'img-fluid snow-map-image shadow';
@@ -250,8 +250,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const isGif = img.getAttribute('src') === SNOW_GIF;
       sceneCaption.innerHTML =
         '<i class="bi bi-hand-index-thumb-fill text-info me-1"></i>' +
-        'Apasă pe <strong>stea</strong>, pe <strong>globuri</strong> sau pe <strong>sacul lui Moș Crăciun</strong>.' +
-        (isGif ? '' : ' (Previzualizare statică SVG: lipsește <code>assets/images/snow.gif</code>.)');
+        'Click the <strong>star</strong>, the <strong>ornaments</strong> or <strong>Santa\'s sack</strong>.' +
+        (isGif ? '' : ' (Static SVG preview: <code>assets/images/snow.gif</code> is missing.)');
       sceneCaption.classList.remove('d-none');
     };
 

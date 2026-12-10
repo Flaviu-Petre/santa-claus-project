@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 394" width="700" height="394">
-  <!-- Strat transparent de ninsoare (Membru 3). În GIMP se deplasează cu Offset + Wrap around. -->
+  <!-- Transparent snowfall layer (Member 3). In GIMP it is shifted with Offset + Wrap around. -->
   <defs>
     <path id="flake" d="M0,-9 V9 M-7.8,-4.5 L7.8,4.5 M-7.8,4.5 L7.8,-4.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
   </defs>

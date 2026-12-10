@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 394" width="700" height="394">
   <!--
-    Scena de bază pentru snow.gif și Image Map (Membru 3).
-    Pozițiile stelei, globurilor și sacului corespund coordonatelor <area> din index.html:
-      stea:    circle 220,62,32
-      globuri: circle 190,170,18 / 255,220,18 / 165,265,18 / 285,285,18
-      sac:     rect   450,235,580,350
+    Base scene for snow.gif and the Image Map (Member 3).
+    The positions of the star, ornaments and sack match the <area> coordinates in index.html:
+      star:      circle 220,62,32
+      ornaments: circle 190,170,18 / 255,220,18 / 165,265,18 / 285,285,18
+      sack:      rect   450,235,580,350
   -->
   <defs>
     <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -51,7 +51,7 @@
     </radialGradient>
   </defs>
 
-  <!-- Cer, lună și stele mici -->
+  <!-- Sky, moon and small stars -->
   <rect width="700" height="394" fill="url(#sky)"/>
   <circle cx="590" cy="78" r="72" fill="url(#glow)"/>
   <circle cx="590" cy="78" r="32" fill="#fff9db"/>
@@ -66,7 +66,7 @@
     <circle cx="60" cy="180" r="1.4"/>
   </g>
 
-  <!-- Dealuri și zăpadă -->
+  <!-- Hills and snow -->
   <path d="M0,305 Q160,262 340,298 T700,285 L700,394 L0,394 Z" fill="#93c5fd"/>
   <g fill="#16324f">
     <polygon points="38,305 54,248 70,305"/>
@@ -76,13 +76,13 @@
   </g>
   <path d="M0,332 Q190,298 400,330 T700,320 L700,394 L0,394 Z" fill="url(#ground)"/>
 
-  <!-- Bradul -->
+  <!-- The tree -->
   <g id="tree">
     <rect x="205" y="315" width="30" height="32" rx="3" fill="#6f4518"/>
     <polygon points="220,175 335,320 105,320" fill="url(#pine)" stroke="#0b3520" stroke-width="2" stroke-linejoin="round"/>
     <polygon points="220,120 305,235 135,235" fill="url(#pine)" stroke="#0b3520" stroke-width="2" stroke-linejoin="round"/>
     <polygon points="220,80 275,165 165,165" fill="url(#pine)" stroke="#0b3520" stroke-width="2" stroke-linejoin="round"/>
-    <!-- Ghirlande aurii -->
+    <!-- Gold garlands -->
     <g fill="none" stroke="#f4c430" stroke-width="2.5" opacity="0.8">
       <path d="M180,142 Q220,162 262,145"/>
       <path d="M152,212 Q220,245 290,208"/>
@@ -90,14 +90,14 @@
     </g>
   </g>
 
-  <!-- STEAUA (centru 220,62) -->
+  <!-- THE STAR (center 220,62) -->
   <g id="star">
     <circle cx="220" cy="62" r="44" fill="url(#glow)"/>
     <polygon points="220,34 227.1,52.3 246.6,53.3 231.4,65.7 236.5,84.7 220,74 203.5,84.7 208.6,65.7 193.4,53.3 212.9,52.3"
              fill="#ffd60a" stroke="#c48f00" stroke-width="2" stroke-linejoin="round"/>
   </g>
 
-  <!-- GLOBURILE -->
+  <!-- THE ORNAMENTS -->
   <g id="ornaments">
     <g fill="#f4c430">
       <rect x="185" y="150" width="10" height="7" rx="2"/>
@@ -117,10 +117,10 @@
     </g>
   </g>
 
-  <!-- SACUL LUI MOȘ CRĂCIUN (în dreptunghiul 450,235 – 580,350) -->
+  <!-- SANTA'S SACK (in the rectangle 450,235 – 580,350) -->
   <g id="santa-sack">
     <ellipse cx="515" cy="347" rx="70" ry="8" fill="#64748b" opacity="0.35"/>
-    <!-- Cadouri -->
+    <!-- Presents -->
     <g transform="translate(470,244) rotate(-14)">
       <rect width="30" height="30" rx="3" fill="#2a9d8f" stroke="#1b6b61" stroke-width="2"/>
       <rect x="12" width="6" height="30" fill="#f4c430"/>
@@ -131,14 +131,14 @@
       <rect x="11" width="6" height="30" fill="#e63946"/>
       <rect y="12" width="28" height="6" fill="#e63946"/>
     </g>
-    <!-- Acadea în formă de baston -->
+    <!-- Candy cane -->
     <path d="M512,275 L508,248 C506,236 522,236 522,248" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
     <path d="M512,275 L508,248 C506,236 522,236 522,248" fill="none" stroke="#e63946" stroke-width="6" stroke-dasharray="5,5"/>
-    <!-- Corpul sacului -->
+    <!-- Body of the sack -->
     <path d="M487,270 C455,290 448,330 468,343 C492,354 545,353 565,341 C582,326 572,288 543,270 Z"
           fill="url(#sack)" stroke="#582f0e" stroke-width="3" stroke-linejoin="round"/>
     <rect x="482" y="264" width="66" height="11" rx="5" fill="#f4c430" stroke="#9b6e00" stroke-width="1.5"/>
-    <!-- Petic -->
+    <!-- Patch -->
     <rect x="500" y="298" width="30" height="26" rx="3" fill="#c1121f" stroke="#ffffff" stroke-width="2" stroke-dasharray="4,3"/>
   </g>
 </svg>
