@@ -1,25 +1,20 @@
 <!DOCTYPE html>
 <html lang="ro">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Santa Claus / Saint Nicholas – Proiect Web</title>
 
   <!-- Bootstrap 5 CSS -->
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-    crossorigin="anonymous"
-  />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
   <!-- Bootstrap Icons -->
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   <!-- Stiluri personalizate -->
   <link rel="stylesheet" href="css/style.css" />
 </head>
+
 <body class="winter-bg d-flex flex-column min-vh-100">
 
   <!-- Header / Navbar -->
@@ -41,13 +36,8 @@
 
         <!-- Membru 1: Butonul 1 stilizat Bootstrap 5 (santa_tree.gif + track1.mp3) -->
         <div class="col-12 col-md-4">
-          <button
-            id="btn-scene-1"
-            type="button"
-            class="btn btn-success w-100 scene-btn btn-tree py-2"
-            data-scene="scene1"
-            aria-pressed="false"
-          >
+          <button id="btn-scene-1" type="button" class="btn btn-success w-100 scene-btn btn-tree py-2"
+            data-scene="scene1" aria-pressed="false">
             <span>1. Mos Craciun si Bradul</span>
             <span>(Audio 1)</span>
           </button>
@@ -55,13 +45,8 @@
 
         <!-- Membru 2: Butonul 2 stilizat Bootstrap 5 (reindeer.gif + track2.mp3) -->
         <div class="col-12 col-md-4">
-          <button
-            id="bt  n-scene-2"
-            type="button"
-            class="btn btn-danger w-100 scene-btn btn-reindeer py-2"
-            data-scene="scene2"
-            aria-pressed="false"
-          >
+          <button id="btn-scene-2" type="button" class="btn btn-danger w-100 scene-btn btn-reindeer py-2"
+            data-scene="scene2" aria-pressed="false">
             <span>2. Mos Craciun cu Renii</span>
             <span>(Audio 2)</span>
           </button>
@@ -69,13 +54,8 @@
 
         <!-- Membru 3: Butonul 3 stilizat Bootstrap 5 (snow.gif + track3.mp3 + Image Map) -->
         <div class="col-12 col-md-4">
-          <button
-            id="btn-scene-3"
-            type="button"
-            class="btn btn-info w-100 scene-btn btn-snow py-2"
-            data-scene="scene3"
-            aria-pressed="false"
-          >
+          <button id="btn-scene-3" type="button" class="btn btn-info w-100 scene-btn btn-snow py-2" data-scene="scene3"
+            aria-pressed="false">
             <span>3. Ninsoare si Ornamente</span>
             <span>(Audio 3)</span>
           </button>
@@ -97,10 +77,8 @@
             </span>
           </div>
 
-          <div
-            id="animation-stage"
-            class="animation-stage mx-auto d-flex flex-column align-items-center justify-content-center"
-          >
+          <div id="animation-stage"
+            class="animation-stage mx-auto d-flex flex-column align-items-center justify-content-center">
             <p class="mb-0">
               Aici apare animatia (<code>.gif</code>)
             </p>
@@ -111,46 +89,45 @@
           <!-- Membru 3: Harta de imagini. Coordonatele sunt pentru o imagine de 700×394 px;
                js/main.js le recalculează automat când imaginea este redimensionată. -->
           <map name="christmas-map" id="christmas-map">
-            <area shape="circle" coords="220,62,32" href="#" data-object="star"
-                  alt="Steaua din vârful bradului" title="Steaua din vârful bradului" />
-            <area shape="circle" coords="190,170,18" href="#" data-object="ornament"
-                  alt="Globul roșu" title="Globul roșu" />
-            <area shape="circle" coords="255,220,18" href="#" data-object="ornament"
-                  alt="Globul auriu" title="Globul auriu" />
-            <area shape="circle" coords="165,265,18" href="#" data-object="ornament"
-                  alt="Globul albastru" title="Globul albastru" />
-            <area shape="circle" coords="285,285,18" href="#" data-object="ornament"
-                  alt="Globul violet" title="Globul violet" />
-            <area shape="rect" coords="450,235,580,350" href="#" data-object="sack"
-                  alt="Sacul lui Moș Crăciun" title="Sacul lui Moș Crăciun" />
+            <area shape="circle" coords="220,62,32" href="#" data-object="star" alt="Steaua din vârful bradului"
+              title="Steaua din vârful bradului" />
+            <area shape="circle" coords="190,170,18" href="#" data-object="ornament" alt="Globul roșu"
+              title="Globul roșu" />
+            <area shape="circle" coords="255,220,18" href="#" data-object="ornament" alt="Globul auriu"
+              title="Globul auriu" />
+            <area shape="circle" coords="165,265,18" href="#" data-object="ornament" alt="Globul albastru"
+              title="Globul albastru" />
+            <area shape="circle" coords="285,285,18" href="#" data-object="ornament" alt="Globul violet"
+              title="Globul violet" />
+            <area shape="rect" coords="450,235,580,350" href="#" data-object="sack" alt="Sacul lui Moș Crăciun"
+              title="Sacul lui Moș Crăciun" />
           </map>
 
           <!-- harta pt scena 1 (imaginea e 800x400) -->
           <map name="tree-map" id="tree-map">
-            <area shape="circle" coords="672,32,24" href="#" data-object="star"
-                  alt="Steaua din varful bradului" title="Steaua din varful bradului" />
-            <area shape="rect" coords="566,326,610,366" href="#" data-object="gift"
-                  alt="Cadoul rosu" title="Cadoul rosu" />
-            <area shape="rect" coords="697,346,729,368" href="#" data-object="gift"
-                  alt="Cadoul mov" title="Cadoul mov" />
-            <area shape="rect" coords="731,333,780,368" href="#" data-object="gift"
-                  alt="Cadoul albastru" title="Cadoul albastru" />
-            <area shape="rect" coords="655,326,688,358" href="#" data-object="trunk"
-                  alt="Trunchiul bradului" title="Trunchiul bradului" />
-            <area shape="poly" coords="672,40,622,135,595,190,570,250,545,310,560,330,785,330,798,310,775,262,748,195,722,135"
-                  href="#" data-object="tree" alt="Bradul de Craciun" title="Bradul de Craciun" />
+            <area shape="circle" coords="672,32,24" href="#" data-object="star" alt="Steaua din varful bradului"
+              title="Steaua din varful bradului" />
+            <area shape="rect" coords="566,326,610,366" href="#" data-object="gift" alt="Cadoul rosu"
+              title="Cadoul rosu" />
+            <area shape="rect" coords="697,346,729,368" href="#" data-object="gift" alt="Cadoul mov"
+              title="Cadoul mov" />
+            <area shape="rect" coords="731,333,780,368" href="#" data-object="gift" alt="Cadoul albastru"
+              title="Cadoul albastru" />
+            <area shape="rect" coords="655,326,688,358" href="#" data-object="trunk" alt="Trunchiul bradului"
+              title="Trunchiul bradului" />
+            <area shape="poly"
+              coords="672,40,622,135,595,190,570,250,545,310,560,330,785,330,798,310,775,262,748,195,722,135" href="#"
+              data-object="tree" alt="Bradul de Craciun" title="Bradul de Craciun" />
           </map>
 
           <!-- harta pt scena 2 (imaginea e 800x450) -->
           <map name="reindeer-map" id="reindeer-map">
-            <area shape="circle" coords="660,92,48" href="#" data-object="moon"
-                  alt="Luna plina" title="Luna plina" />
-            <area shape="rect" coords="0,260,800,415" href="#" data-object="sleigh"
-                  alt="Sania lui Mos Craciun si renul" title="Sania lui Mos Craciun si renul" />
-            <area shape="rect" coords="0,415,800,450" href="#" data-object="snow"
-                  alt="Zapada" title="Zapada" />
-            <area shape="rect" coords="0,0,560,260" href="#" data-object="sky"
-                  alt="Cerul instelat" title="Cerul instelat" />
+            <area shape="circle" coords="660,92,48" href="#" data-object="moon" alt="Luna plina" title="Luna plina" />
+            <area shape="rect" coords="0,260,800,415" href="#" data-object="sleigh" alt="Sania lui Mos Craciun si renul"
+              title="Sania lui Mos Craciun si renul" />
+            <area shape="rect" coords="0,415,800,450" href="#" data-object="snow" alt="Zapada" title="Zapada" />
+            <area shape="rect" coords="0,0,560,260" href="#" data-object="sky" alt="Cerul instelat"
+              title="Cerul instelat" />
           </map>
         </div>
       </div>
@@ -181,34 +158,20 @@
             </div>
 
             <!-- Controale Play / Pause / Stop -->
-            <div class="col-12 col-sm-6 col-lg-4 d-flex align-items-center justify-content-start justify-content-lg-center gap-2">
-              <button
-                id="btn-audio-toggle"
-                type="button"
-                class="btn btn-warning btn-sm px-3"
-                disabled
-                aria-label="Redă sau pune pe pauză melodia"
-              >
+            <div
+              class="col-12 col-sm-6 col-lg-4 d-flex align-items-center justify-content-start justify-content-lg-center gap-2">
+              <button id="btn-audio-toggle" type="button" class="btn btn-warning btn-sm px-3" disabled
+                aria-label="Redă sau pune pe pauză melodia">
                 <i class="bi bi-play-fill me-1"></i>
                 <span>Play</span>
               </button>
-              <button
-                id="btn-audio-stop"
-                type="button"
-                class="btn btn-outline-light btn-sm px-3"
-                disabled
-                aria-label="Oprește melodia"
-              >
+              <button id="btn-audio-stop" type="button" class="btn btn-outline-light btn-sm px-3" disabled
+                aria-label="Oprește melodia">
                 <i class="bi bi-stop-fill me-1"></i>
                 Stop
               </button>
-              <button
-                id="btn-audio-mute"
-                type="button"
-                class="btn btn-outline-light btn-sm"
-                aria-label="Dezactivează sau activează sunetul"
-                title="Mute / Unmute"
-              >
+              <button id="btn-audio-mute" type="button" class="btn btn-outline-light btn-sm"
+                aria-label="Dezactivează sau activează sunetul" title="Mute / Unmute">
                 <i class="bi bi-volume-up-fill"></i>
               </button>
             </div>
@@ -218,15 +181,8 @@
               <label for="audio-volume" class="small mb-0 text-nowrap">
                 Volum
               </label>
-              <input
-                id="audio-volume"
-                type="range"
-                class="form-range"
-                min="0"
-                max="100"
-                value="70"
-                aria-label="Reglare volum"
-              />
+              <input id="audio-volume" type="range" class="form-range" min="0" max="100" value="70"
+                aria-label="Reglare volum" />
               <span id="audio-volume-value" class="small volume-label">
                 70%
               </span>
@@ -268,14 +224,13 @@
   </div>
 
   <!-- Bootstrap 5 JS Bundle -->
-  <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-    crossorigin="anonymous"
-  ></script>
+    crossorigin="anonymous"></script>
 
   <!-- Scripturi proiect -->
   <script src="js/audioController.js"></script>
   <script src="js/main.js"></script>
 </body>
+
 </html>
